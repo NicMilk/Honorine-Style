@@ -1,0 +1,3055 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON ÉLÉGANCE — Stylisme & Modélisme Sur Mesure</title>
+
+  <!-- Chargement de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Typographies éditoriales : Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            ivoryDark: '#F1ECE4',
+            espresso: '#1A1715',
+            espressoLight: '#3B342F',
+            taupe: '#6E655E',
+            gold: '#B8864B',
+            goldLight: '#D5A972',
+            terracotta: '#C46D4E',
+            terracottaDark: '#A35438',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -15px rgba(26, 23, 21, 0.08)',
+            cardHover: '0 25px 60px -12px rgba(26, 23, 21, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Styles éditoriaux personnalisés et animations subtiles */
+    body {
+      background-color: #FAF8F5;
+      color: #1A1715;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Animation de révélation au défilement */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Effet de ligne dorée sous les liens */
+    .nav-link-underline {
+      position: relative;
+    }
+
+    .nav-link-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background-color: #B8864B;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link-underline:hover::after {
+      width: 100%;
+    }
+
+    /* Scrollbar personnalisée discrète */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CFC4;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8864B;
+    }
+
+    /* Styles explicites pour modales, tiroir d'édition et états ouverts */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background-color: rgba(26, 23, 21, 0.72);
+      backdrop-filter: blur(4px);
+      pointer-events: auto;
+    }
+
+    .modal-backdrop.is-open,
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      position: relative;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      inset: 0;
+      display: none;
+      justify-content: flex-end;
+      background-color: rgba(26, 23, 21, 0.65);
+      backdrop-filter: blur(4px);
+      pointer-events: auto;
+    }
+
+    .drawer-panel.is-open,
+    .drawer-panel.active {
+      display: flex;
+    }
+
+    #auth-modal {
+      z-index: 9990;
+    }
+
+    #confirm-modal {
+      z-index: 9995;
+    }
+
+    #editor-drawer {
+      z-index: 9980;
+    }
+
+    #garment-modal {
+      z-index: 9970;
+    }
+
+    #editor-active-banner {
+      z-index: 9950;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-gold/20 selection:text-espresso">
+  <!-- Barre de navigation fixe et fluide -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-ivory/85 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-3">
+      <!-- Identité de l'atelier (synchronisée avec les référentiels) -->
+      <a href="#accueil" class="group flex flex-col min-w-0">
+        <span id="brand-name" class="font-serif text-lg sm:text-2xl font-semibold tracking-[0.14em] text-espresso uppercase truncate">
+          MAISON ÉLÉGANCE
+        </span>
+        <span id="brand-tagline" class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-gold font-medium truncate">
+          Stylisme &amp; Modélisme
+        </span>
+      </a>
+
+      <!-- Liens de navigation desktop -->
+      <nav aria-label="Navigation principale" class="hidden lg:flex items-center space-x-7 text-sm font-medium text-espressoLight">
+        <a href="#creations" class="nav-link-underline hover:text-espresso transition-colors py-1">Créations</a>
+        <a href="#savoir-faire" class="nav-link-underline hover:text-espresso transition-colors py-1">Savoir-Faire</a>
+        <a href="#tarifs" class="nav-link-underline hover:text-espresso transition-colors py-1">Tarifs</a>
+        <a href="#rendez-vous" class="nav-link-underline hover:text-espresso transition-colors py-1">Rendez-Vous</a>
+      </nav>
+
+      <!-- Boutons d'action desktop : Mode Édition / Référentiels + Commander -->
+      <div class="hidden md:flex items-center gap-2.5 shrink-0">
+        <a
+          id="open-editor-btn"
+          href="#mode-edition"
+          data-open-edit="true"
+          role="button"
+          class="inline-flex items-center gap-2 rounded-full border border-espresso/20 bg-ivory hover:border-gold hover:bg-ivoryDark text-espresso px-4 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span>Mode Édition / Référentiels</span>
+        </a>
+
+        <a
+          href="#rendez-vous"
+          class="inline-flex items-center justify-center rounded-full bg-espresso text-ivory px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide hover:bg-terracotta transition-all duration-300 shadow-sm"
+        >
+          Commander / Réserver
+        </a>
+      </div>
+
+      <!-- Bouton menu mobile -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        class="md:hidden p-3 rounded-full text-espresso hover:bg-ivoryDark transition-colors"
+      >
+        <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu déroulant mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-espresso/10 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+      <a href="#creations" class="mobile-nav-link block rounded-2xl px-4 py-3 text-base font-medium text-espresso hover:bg-ivoryDark">
+        Créations &amp; Articles
+      </a>
+      <a href="#savoir-faire" class="mobile-nav-link block rounded-2xl px-4 py-3 text-base font-medium text-espresso hover:bg-ivoryDark">
+        Savoir-Faire Modéliste
+      </a>
+      <a href="#tarifs" class="mobile-nav-link block rounded-2xl px-4 py-3 text-base font-medium text-espresso hover:bg-ivoryDark">
+        Tarifs &amp; Formules
+      </a>
+      <a href="#rendez-vous" class="mobile-nav-link block rounded-2xl px-4 py-3 text-base font-medium text-espresso hover:bg-ivoryDark">
+        Rendez-Vous
+      </a>
+      <div class="pt-2 space-y-2.5">
+        <a
+          id="open-editor-mobile-btn"
+          href="#mode-edition"
+          data-open-edit="true"
+          role="button"
+          class="w-full inline-flex items-center justify-center gap-2 rounded-full border border-espresso/20 bg-ivoryDark text-espresso px-6 py-3 text-sm font-medium cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span>Mode Édition / Référentiels</span>
+        </a>
+        <a
+          href="#rendez-vous"
+          class="mobile-nav-link block w-full text-center rounded-full bg-terracotta text-ivory px-6 py-3.5 text-sm font-semibold tracking-wide hover:bg-terracottaDark transition-colors"
+        >
+          Commander / Réserver
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANDEAU INDICATEUR LORSQUE LE MODE ÉDITION EST ACTIF -->
+  <div
+    id="editor-active-banner"
+    class="hidden fixed bottom-4 right-4 rounded-full bg-espresso text-ivory border border-gold/50 px-5 py-3 shadow-2xl items-center gap-3 text-xs sm:text-sm"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-goldLight animate-pulse"></span>
+    <span>Mode Édition déverrouillé</span>
+    <a
+      id="reopen-editor-btn"
+      href="#mode-edition"
+      data-open-edit="true"
+      role="button"
+      class="underline text-goldLight hover:text-ivory font-semibold cursor-pointer"
+    >
+      Ouvrir les référentiels
+    </a>
+    <button
+      id="banner-lock-editor-btn"
+      type="button"
+      class="rounded-full bg-terracotta/90 hover:bg-terracotta px-3 py-1 text-xs font-semibold text-ivory cursor-pointer"
+    >
+      Verrouiller le mode édition
+    </button>
+    <button
+      id="exit-editor-btn"
+      type="button"
+      class="rounded-full bg-ivory/15 hover:bg-ivory/25 px-3 py-1 text-xs font-medium cursor-pointer"
+    >
+      Aperçu
+    </button>
+  </div>
+
+  <main>
+    <!-- SECTION 1 : HERO ÉDITORIAL PLEIN ÉCRAN -->
+    <section id="accueil" class="relative min-h-screen pt-24 pb-14 flex items-center bg-ivory overflow-hidden">
+      <!-- Arrière-plan décoratif subtil inspiré des croquis de patronage -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl"></div>
+        <div class="absolute bottom-0 -left-24 w-[28rem] h-[28rem] rounded-full bg-terracotta/10 blur-3xl"></div>
+        <svg class="hidden lg:block absolute right-8 top-28 w-72 h-72 text-espresso/[0.04]" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+          <path d="M100 10 L100 190 M10 100 L190 100" stroke="currentColor" stroke-width="0.8" />
+          <path d="M55 45 C85 75, 115 75, 145 45" stroke="currentColor" stroke-width="1.2" />
+          <path d="M50 155 C85 115, 115 115, 150 155" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Colonne texte éditorial -->
+          <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5 rounded-full bg-ivoryDark border border-gold/30 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-espressoLight font-medium">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              Atelier de Création &amp; Patronage
+            </div>
+
+            <h1 id="hero-title" class="font-serif text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-semibold leading-[1.08] tracking-tight text-espresso">
+              Haute Couture &amp;
+              <span class="italic font-normal text-terracotta block sm:inline">Modélisme</span>
+              Sur Mesure
+            </h1>
+
+            <p id="hero-subtitle" class="max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg leading-relaxed text-taupe font-light">
+              Chaque silhouette naît d’un trait précis, d’une écoute attentive et d’un tombé irréprochable. De l’épure du patronage sur mesure aux étoffes nobles et créations contemporaines, nous façonnons des pièces pensées pour révéler votre allure avec justesse.
+            </p>
+
+            <!-- Boutons d'action Hero -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a
+                href="#creations"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-espresso text-ivory px-8 py-4 text-sm font-medium tracking-wide hover:bg-espressoLight transition-all duration-300 shadow-editorial"
+              >
+                <span>Découvrir les Créations</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a
+                href="#rendez-vous"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-espresso/25 bg-ivory hover:border-terracotta hover:text-terracotta text-espresso px-8 py-4 text-sm font-medium tracking-wide transition-all duration-300"
+              >
+                Prendre Rendez-Vous
+              </a>
+            </div>
+
+            <!-- Repères rapides de l'atelier -->
+            <div class="pt-4 grid grid-cols-3 gap-4 border-t border-espresso/10 max-w-lg mx-auto lg:mx-0 text-left">
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-semibold text-espresso">100%</p>
+                <p class="text-xs text-taupe">Patronage dédié</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-semibold text-gold">Sur Mesure</p>
+                <p class="text-xs text-taupe">Essayages soignés</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-semibold text-terracotta">Éditions</p>
+                <p class="text-xs text-taupe">Pièces uniques</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne Illustration Mode SVG Haute Couture -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md rounded-[2rem] bg-ivoryDark border border-espresso/10 p-5 sm:p-7 shadow-editorial">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-taupe mb-3">
+                <span>Croquis N° 01</span>
+                <span class="text-gold font-semibold">Collection Atelier</span>
+              </div>
+
+              <!-- Illustration vectorielle éditoriale d'une silhouette couture & croquis -->
+              <div class="rounded-[1.5rem] bg-[#F6F1E9] p-4 border border-espresso/5 flex items-center justify-center">
+                <svg viewBox="0 0 340 420" class="w-full h-auto max-h-[390px]" role="img" aria-label="Illustration éditoriale de croquis de mode et silhouette haute couture">
+                  <!-- Repères de coupe et lignes de construction -->
+                  <line x1="170" y1="22" x2="170" y2="398" stroke="#B8864B" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.55" />
+                  <line x1="55" y1="138" x2="285" y2="138" stroke="#1A1715" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.25" />
+                  <line x1="70" y1="210" x2="270" y2="210" stroke="#1A1715" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.25" />
+                  <circle cx="170" cy="210" r="125" stroke="#B8864B" stroke-width="0.8" fill="none" opacity="0.25" />
+
+                  <!-- Cintre couture stylisé en arrière-plan -->
+                  <path d="M170 46 C170 34, 184 30, 184 40 C184 47, 174 50, 170 55 L78 102 C72 105, 74 114, 82 114 L258 114 C266 114, 268 105, 262 102 Z" fill="none" stroke="#1A1715" stroke-width="1.6" stroke-linejoin="round" opacity="0.7" />
+
+                  <!-- Silhouette de robe sculptée fluide -->
+                  <path
+                    d="M136 114 C132 145, 138 175, 124 205 C106 244, 78 310, 66 378 C115 388, 225 388, 274 378 C262 310, 234 244, 216 205 C202 175, 208 145, 204 114 Z"
+                    fill="#C46D4E"
+                    fill-opacity="0.16"
+                    stroke="#1A1715"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Drapé asymétrique et ceinture sculptée -->
+                  <path
+                    d="M134 198 C156 210, 186 210, 206 196"
+                    fill="none"
+                    stroke="#B8864B"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M150 116 C144 175, 126 260, 108 378"
+                    fill="none"
+                    stroke="#1A1715"
+                    stroke-width="1.2"
+                    opacity="0.65"
+                  />
+                  <path
+                    d="M190 116 C198 180, 218 265, 238 378"
+                    fill="none"
+                    stroke="#C46D4E"
+                    stroke-width="1.5"
+                    stroke-dasharray="5 3"
+                  />
+
+                  <!-- Fente élégante -->
+                  <path
+                    d="M174 265 C182 302, 188 342, 192 381"
+                    fill="none"
+                    stroke="#1A1715"
+                    stroke-width="1.8"
+                  />
+
+                  <!-- Annotations techniques de modéliste -->
+                  <circle cx="134" cy="198" r="3.5" fill="#C46D4E" />
+                  <circle cx="206" cy="196" r="3.5" fill="#C46D4E" />
+                  <text x="24" y="133" fill="#6E655E" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5">POITRINE</text>
+                  <text x="24" y="205" fill="#B8864B" font-size="9" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" letter-spacing="1.5">TAILLE</text>
+                  <text x="242" y="396" fill="#6E655E" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5">DROIT FIL</text>
+                </svg>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between text-xs text-taupe">
+                <span>Soie fluide &amp; patronage ajusté</span>
+                <span class="font-serif italic text-espresso text-sm">Fait main</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicateur de défilement doux -->
+        <div class="mt-10 lg:mt-14 flex justify-center">
+          <a href="#creations" class="group inline-flex flex-col items-center gap-2 text-xs uppercase tracking-[0.22em] text-taupe hover:text-espresso transition-colors">
+            <span>Défiler</span>
+            <span class="w-px h-8 bg-gold/60 group-hover:h-11 transition-all duration-300"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : CRÉATIONS & ARTICLES -->
+    <section id="creations" class="py-20 sm:py-28 bg-ivoryDark/60 border-y border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <!-- En-tête de section -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12 reveal-item">
+          <div class="space-y-3 max-w-2xl">
+            <span class="text-xs uppercase tracking-[0.24em] text-terracotta font-semibold">Catalogue &amp; Pièces</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso">
+              Créations &amp; Articles
+            </h2>
+            <p class="text-taupe text-sm sm:text-base leading-relaxed">
+              Explorez nos créations disponibles en confection sur mesure ou en petites séries. Cliquez sur une pièce pour consulter ses finitions ou pré-remplir votre demande de commande.
+            </p>
+          </div>
+          <p id="results-count" class="text-xs uppercase tracking-[0.18em] text-taupe font-medium">
+            6 créations affichées
+          </p>
+        </div>
+
+        <!-- Filtres par catégorie -->
+        <div role="tablist" aria-label="Filtrer les créations par catégorie" class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-10 reveal-item">
+          <button
+            type="button"
+            data-filter="Tout"
+            class="filter-btn active rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 bg-espresso text-ivory shadow-sm"
+          >
+            Tout
+          </button>
+          <button
+            type="button"
+            data-filter="Sur-Mesure"
+            class="filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 bg-ivory text-espresso border border-espresso/15 hover:border-gold"
+          >
+            Sur-Mesure
+          </button>
+          <button
+            type="button"
+            data-filter="Prêt-à-Porter"
+            class="filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 bg-ivory text-espresso border border-espresso/15 hover:border-gold"
+          >
+            Prêt-à-Porter
+          </button>
+          <button
+            type="button"
+            data-filter="Cérémonie"
+            class="filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 bg-ivory text-espresso border border-espresso/15 hover:border-gold"
+          >
+            Cérémonie
+          </button>
+          <button
+            type="button"
+            data-filter="Wax & Créations"
+            class="filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 bg-ivory text-espresso border border-espresso/15 hover:border-gold"
+        <!-- Filtres par catégorie (générés dynamiquement depuis le référentiel des catégories) -->
+        <div id="category-filters" role="tablist" aria-label="Filtrer les créations par catégorie" class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-10 reveal-item">
+          <!-- Injecté dynamiquement par JavaScript -->
+        </div>
+
+        <!-- Grille interactive des articles -->
+        <div id="creations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+          <!-- Injecté dynamiquement par JavaScript depuis la liste des créations -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : SAVOIR-FAIRE MODÉLISTE -->
+    <section id="savoir-faire" class="py-20 sm:py-28 bg-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="max-w-2xl mx-auto text-center space-y-3 mb-14 sm:mb-16 reveal-item">
+          <span class="text-xs uppercase tracking-[0.24em] text-gold font-semibold">La Méthode de l’Atelier</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso">
+            Savoir-Faire Modéliste
+          </h2>
+          <p class="text-taupe text-sm sm:text-base leading-relaxed">
+            L’art du modéliste allie rigueur géométrique et sensibilité esthétique afin que chaque vêtement épouse naturellement le mouvement du corps.
+          </p>
+        </div>
+
+        <!-- 4 étapes clés -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+          <!-- Étape 01 -->
+          <article class="reveal-item group rounded-[1.75rem] bg-ivoryDark/70 hover:bg-ivory border border-espresso/10 hover:border-gold/50 p-7 transition-all duration-300 shadow-editorial">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif text-3xl italic font-semibold text-gold">01</span>
+              <div class="w-11 h-11 rounded-2xl bg-ivory border border-espresso/10 flex items-center justify-center text-espresso group-hover:bg-terracotta group-hover:text-ivory transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-espresso mb-2.5">
+              Prise de Mesures Précises
+            </h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Relevé morphologique complet et analyse de posture pour respecter vos proportions, votre aisance et l’équilibre de votre silhouette.
+            </p>
+          </article>
+
+          <!-- Étape 02 -->
+          <article class="reveal-item group rounded-[1.75rem] bg-ivoryDark/70 hover:bg-ivory border border-espresso/10 hover:border-gold/50 p-7 transition-all duration-300 shadow-editorial">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif text-3xl italic font-semibold text-gold">02</span>
+              <div class="w-11 h-11 rounded-2xl bg-ivory border border-espresso/10 flex items-center justify-center text-espresso group-hover:bg-terracotta group-hover:text-ivory transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-espresso mb-2.5">
+              Patronage &amp; Modélisme Sur Mesure
+            </h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Construction du patron de base puis transformation des pinces, volumes et découpes selon le modèle souhaité pour un tombé unique.
+            </p>
+          </article>
+
+          <!-- Étape 03 -->
+          <article class="reveal-item group rounded-[1.75rem] bg-ivoryDark/70 hover:bg-ivory border border-espresso/10 hover:border-gold/50 p-7 transition-all duration-300 shadow-editorial">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif text-3xl italic font-semibold text-gold">03</span>
+              <div class="w-11 h-11 rounded-2xl bg-ivory border border-espresso/10 flex items-center justify-center text-espresso group-hover:bg-terracotta group-hover:text-ivory transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-espresso mb-2.5">
+              Choix des Tissus Nobles
+            </h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Sélection exigeante de wax premium, bazin riche, crêpe, satin, lin ou dentelle adaptée au drapé, à la tenue et au climat.
+            </p>
+          </article>
+
+          <!-- Étape 04 -->
+          <article class="reveal-item group rounded-[1.75rem] bg-ivoryDark/70 hover:bg-ivory border border-espresso/10 hover:border-gold/50 p-7 transition-all duration-300 shadow-editorial">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif text-3xl italic font-semibold text-gold">04</span>
+              <div class="w-11 h-11 rounded-2xl bg-ivory border border-espresso/10 flex items-center justify-center text-espresso group-hover:bg-terracotta group-hover:text-ivory transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-espresso mb-2.5">
+              Essayages &amp; Finitions Soignées
+            </h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Ajustements minutieux lors des essayages, coutures propres, doublures soignées et repassage vapeur avant livraison.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : TARIFS & FORMULES -->
+    <section id="tarifs" class="py-20 sm:py-28 bg-ivoryDark/60 border-y border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="max-w-2xl mx-auto text-center space-y-3 mb-14 sm:mb-16 reveal-item">
+          <span class="text-xs uppercase tracking-[0.24em] text-terracotta font-semibold">Transparence &amp; Clarté</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso">
+            Tarifs &amp; Formules
+          </h2>
+          <p class="text-taupe text-sm sm:text-base leading-relaxed">
+            Des formules indicatives adaptées à vos besoins ponctuels ou à vos grandes occasions. Le tarif final peut évoluer selon le métrage et la complexité des détails.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 sm:gap-8 items-stretch">
+          <!-- Formule 1 : Retouche & Ajustement -->
+          <article class="reveal-item rounded-[2rem] bg-ivory border border-espresso/10 p-8 flex flex-col justify-between shadow-editorial hover:shadow-cardHover transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs uppercase tracking-[0.2em] text-taupe font-semibold">Formule 01</span>
+                <span class="rounded-full bg-ivoryDark px-3 py-1 text-xs font-medium text-espressoLight">
+                  Délai : 2 à 5 jours
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">
+                Retouche &amp; Ajustement
+              </h3>
+              <p class="text-sm text-taupe mb-6">
+                Pour redonner une seconde vie ou parfaire l’aplomb de vos pièces existantes.
+              </p>
+              <div class="pb-6 mb-6 border-b border-espresso/10">
+                <span class="text-xs uppercase tracking-wider text-taupe block mb-1">À partir de</span>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                  8 000 <span class="text-base font-sans font-semibold text-taupe">FCFA</span>
+                </p>
+              </div>
+              <ul class="space-y-3.5 text-sm text-espressoLight mb-8">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                  <span>Reprise de taille, hanches, manches ou longueur d’ourlet</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                  <span>Remplacement de fermeture éclair ou boutons</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                  <span>Repassage et mise en forme soignée</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-formula="Formule Retouche & Ajustement (Dès 8 000 FCFA)"
+              class="select-formula-btn w-full rounded-full border border-espresso text-espresso hover:bg-espresso hover:text-ivory py-3.5 px-6 text-sm font-medium transition-all duration-200"
+            >
+              Choisir cette formule
+            </button>
+          </article>
+
+          <!-- Formule 2 : Confection Sur-Mesure (Mise en avant) -->
+          <article class="reveal-item rounded-[2rem] bg-espresso text-ivory border border-gold/40 p-8 flex flex-col justify-between shadow-cardHover relative lg:-translate-y-2 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs uppercase tracking-[0.2em] text-goldLight font-semibold">La Plus Demandée</span>
+                <span class="rounded-full bg-ivory/10 px-3 py-1 text-xs font-medium text-goldLight">
+                  Délai : 7 à 14 jours
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ivory mb-2">
+                Confection Sur-Mesure
+              </h3>
+              <p class="text-sm text-ivory/75 mb-6">
+                Création d’une pièce unique (robe, ensemble, tailleur ou création wax) réalisée sur votre patronage.
+              </p>
+              <div class="pb-6 mb-6 border-b border-ivory/15">
+                <span class="text-xs uppercase tracking-wider text-ivory/70 block mb-1">À partir de</span>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-goldLight">
+                  35 000 <span class="text-base font-sans font-semibold text-ivory/80">FCFA</span>
+                </p>
+              </div>
+              <ul class="space-y-3.5 text-sm text-ivory/90 mb-8">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-goldLight shrink-0"></span>
+                  <span>Prise de mesures personnalisée et croquis conseil</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-goldLight shrink-0"></span>
+                  <span>Patronage sur mesure et découpes adaptées à votre morphologie</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-goldLight shrink-0"></span>
+                  <span>1 à 2 essayages inclus et finitions haute précision</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-formula="Formule Confection Sur-Mesure (Dès 35 000 FCFA)"
+              class="select-formula-btn w-full rounded-full bg-terracotta hover:bg-terracottaDark text-ivory py-3.5 px-6 text-sm font-semibold tracking-wide transition-all duration-200 shadow-md"
+            >
+              Réserver une confection
+            </button>
+          </article>
+
+          <!-- Formule 3 : Tenue Événement / Mariage -->
+          <article class="reveal-item rounded-[2rem] bg-ivory border border-espresso/10 p-8 flex flex-col justify-between shadow-editorial hover:shadow-cardHover transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs uppercase tracking-[0.2em] text-taupe font-semibold">Formule 03</span>
+                <span class="rounded-full bg-ivoryDark px-3 py-1 text-xs font-medium text-espressoLight">
+                  Délai : 2 à 4 semaines
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">
+                Tenue Événement / Mariage
+              </h3>
+              <p class="text-sm text-taupe mb-6">
+                Accompagnement privilégié pour cérémonies, galas, dots, mariages civils ou réception.
+              </p>
+              <div class="pb-6 mb-6 border-b border-espresso/10">
+                <span class="text-xs uppercase tracking-wider text-taupe block mb-1">À partir de</span>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                  85 000 <span class="text-base font-sans font-semibold text-taupe">FCFA</span>
+                </p>
+              </div>
+              <ul class="space-y-3.5 text-sm text-espressoLight mb-8">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+                  <span>Recherche de style, croquis exclusif et conseils matières</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+                  <span>Structure interne, doublures et détails couture travaillés</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+                  <span>Essayages dédiés et livraison prête à porter le jour J</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-formula="Formule Tenue Événement / Mariage (Dès 85 000 FCFA)"
+              class="select-formula-btn w-full rounded-full border border-espresso text-espresso hover:bg-espresso hover:text-ivory py-3.5 px-6 text-sm font-medium transition-all duration-200"
+            >
+              Demander un devis événement
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : RENDEZ-VOUS & COMMANDE -->
+    <section id="rendez-vous" class="py-20 sm:py-28 bg-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Colonne gauche : Formulaire interactif -->
+          <div class="lg:col-span-7 rounded-[2rem] bg-ivoryDark/70 border border-espresso/10 p-6 sm:p-10 shadow-editorial reveal-item">
+            <div class="space-y-2 mb-8">
+              <span class="text-xs uppercase tracking-[0.24em] text-terracotta font-semibold">Contact &amp; Atelier</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">
+                Rendez-Vous &amp; Commande
+              </h2>
+              <p class="text-sm sm:text-base text-taupe">
+                Réservez un créneau pour une prise de mesures, commandez un article du catalogue ou décrivez votre projet sur mesure.
+              </p>
+            </div>
+
+            <!-- Message de confirmation affiché après soumission -->
+            <div
+              id="booking-confirmation"
+              role="status"
+              aria-live="polite"
+              class="hidden mb-6 rounded-2xl bg-emerald-950/5 border border-emerald-700/30 p-5 text-espresso"
+            >
+              <div class="flex items-start gap-3.5">
+                <div class="w-7 h-7 rounded-full bg-emerald-700 text-ivory flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div class="space-y-1 text-sm">
+                  <p class="font-semibold text-espresso">Demande enregistrée avec succès</p>
+                  <p id="confirmation-details" class="text-taupe leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <form id="booking-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Nom complet -->
+                <div>
+                  <label for="client-name" class="block text-xs uppercase tracking-[0.14em] font-semibold text-espresso mb-2">
+                    Nom complet *
+                  </label>
+                  <input
+                    id="client-name"
+                    name="clientName"
+                    type="text"
+                    required
+                    placeholder="Ex. : Aminata Dossou"
+                    class="w-full rounded-2xl bg-ivory border border-espresso/15 focus:border-gold focus:ring-2 focus:ring-gold/20 px-4 py-3.5 text-sm text-espresso placeholder:text-taupe/60 outline-none transition-all"
+                  />
+                  <p data-error-for="client-name" class="hidden mt-1.5 text-xs text-terracottaDark"></p>
+                </div>
+
+                <!-- Téléphone / WhatsApp -->
+                <div>
+                  <label for="client-phone" class="block text-xs uppercase tracking-[0.14em] font-semibold text-espresso mb-2">
+                    Téléphone / WhatsApp *
+                  </label>
+                  <input
+                    id="client-phone"
+                    name="clientPhone"
+                    type="tel"
+                    required
+                    placeholder="Ex. : +229 01 97 00 00 00"
+                    class="w-full rounded-2xl bg-ivory border border-espresso/15 focus:border-gold focus:ring-2 focus:ring-gold/20 px-4 py-3.5 text-sm text-espresso placeholder:text-taupe/60 outline-none transition-all"
+                  />
+                  <p data-error-for="client-phone" class="hidden mt-1.5 text-xs text-terracottaDark"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Type de prestation / Article choisi -->
+                <div>
+                  <label for="service-choice" class="block text-xs uppercase tracking-[0.14em] font-semibold text-espresso mb-2">
+                    Type de prestation / Article choisi
+                  </label>
+                  <select
+                    id="service-choice"
+                    name="serviceChoice"
+                    class="w-full rounded-2xl bg-ivory border border-espresso/15 focus:border-gold focus:ring-2 focus:ring-gold/20 px-4 py-3.5 text-sm text-espresso outline-none transition-all"
+                  >
+                    <!-- Peuplé dynamiquement depuis les articles et formules -->
+                  </select>
+                </div>
+
+                <!-- Date souhaitée -->
+                <div>
+                  <label for="desired-date" class="block text-xs uppercase tracking-[0.14em] font-semibold text-espresso mb-2">
+                    Date souhaitée *
+                  </label>
+                  <input
+                    id="desired-date"
+                    name="desiredDate"
+                    type="date"
+                    required
+                    class="w-full rounded-2xl bg-ivory border border-espresso/15 focus:border-gold focus:ring-2 focus:ring-gold/20 px-4 py-3.5 text-sm text-espresso outline-none transition-all"
+                  />
+                  <p data-error-for="desired-date" class="hidden mt-1.5 text-xs text-terracottaDark"></p>
+                </div>
+              </div>
+
+              <!-- Mensurations ou message -->
+              <div>
+                <label for="client-message" class="block text-xs uppercase tracking-[0.14em] font-semibold text-espresso mb-2">
+                  Mensurations ou message
+                </label>
+                <textarea
+                  id="client-message"
+                  name="clientMessage"
+                  rows="4"
+                  placeholder="Précisez vos mensurations (tour de poitrine, taille, hanches, taille habituelle), le tissu envisagé ou la date de votre événement..."
+                  class="w-full rounded-2xl bg-ivory border border-espresso/15 focus:border-gold focus:ring-2 focus:ring-gold/20 px-4 py-3.5 text-sm text-espresso placeholder:text-taupe/60 outline-none transition-all resize-y"
+                ></textarea>
+              </div>
+
+              <!-- Bouton de soumission -->
+              <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <span class="text-xs text-taupe">
+                  Réponse rapide sous 24h ouvrées.
+                </span>
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-espresso hover:bg-terracotta text-ivory px-8 py-4 text-sm font-semibold tracking-wide transition-all duration-300 shadow-editorial"
+                >
+                  <span>Envoyer la demande</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Colonne droite : Carte récapitulative directe & WhatsApp -->
+          <div class="lg:col-span-5 space-y-6 reveal-item">
+            <div class="rounded-[2rem] bg-espresso text-ivory p-7 sm:p-9 shadow-cardHover space-y-6">
+              <div>
+                <span class="text-xs uppercase tracking-[0.22em] text-goldLight font-semibold">Accès Direct</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold mt-1">
+                  Récapitulatif &amp; Contact
+                </h3>
+                <p class="text-sm text-ivory/75 mt-2">
+                  Besoin d’échanger directement avec la styliste modéliste ou de préparer un message WhatsApp avec votre sélection ?
+                </p>
+              </div>
+
+              <!-- Aperçu dynamique de la sélection -->
+              <div class="rounded-2xl bg-ivory/10 border border-ivory/15 p-4 space-y-1.5">
+                <span class="text-[11px] uppercase tracking-[0.18em] text-goldLight">Sélection actuelle</span>
+                <p id="live-selection-summary" class="font-serif text-base sm:text-lg text-ivory font-medium">
+                  Robe Solène en Soie Fluide — 65 000 FCFA
+                </p>
+                <p id="live-date-summary" class="text-xs text-ivory/70">
+                  Date souhaitée : À définir
+                </p>
+              </div>
+
+              <!-- Infos atelier -->
+              <div class="space-y-4 text-sm text-ivory/85 border-t border-ivory/15 pt-5">
+                <div class="flex items-start gap-3">
+                  <span class="text-goldLight font-semibold mt-0.5 shrink-0">Atelier</span>
+                  <span id="contact-address">Quartier Résidentiel / Centre-Ville (adresse exacte confirmée lors du rendez-vous)</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-goldLight font-semibold mt-0.5 shrink-0">Horaires</span>
+                  <span id="contact-hours">Lun – Sam : 09h00 – 19h00 (Essayages sur rendez-vous)</span>
+                </div>
+              </div>
+
+              <!-- Bouton WhatsApp direct -->
+              <div class="pt-2 space-y-3">
+                <a
+                  id="whatsapp-direct-link"
+                  href="https://wa.me/22900000000"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-gold hover:bg-goldLight text-espresso px-6 py-3.5 text-sm font-semibold transition-all duration-200"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.45 0 .1 5.35.1 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 005.76 1.47h.01c6.59 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.47-8.4zm-8.48 18.32h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.87 9.87 0 01-1.51-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+                  </svg>
+                  <span>Discuter sur WhatsApp</span>
+                </a>
+
+                <button
+                  id="copy-summary-btn"
+                  type="button"
+                  class="w-full rounded-full border border-ivory/25 hover:border-goldLight text-ivory/90 hover:text-goldLight py-3 px-6 text-xs uppercase tracking-[0.16em] font-medium transition-colors"
+                >
+                  Copier le récapitulatif de demande
+                </button>
+                <p id="copy-feedback" class="hidden text-center text-xs text-goldLight"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 6 : PIED DE PAGE ÉLÉGANT -->
+  <footer class="bg-espresso text-ivory/85 border-t border-ivory/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-ivory/10">
+        <!-- Identité & philosophie -->
+        <div class="lg:col-span-2 space-y-4">
+          <div>
+            <p id="footer-brand-name" class="font-serif text-2xl font-semibold tracking-[0.14em] text-ivory uppercase">
+              MAISON ÉLÉGANCE
+            </p>
+            <p id="footer-brand-tagline" class="text-xs uppercase tracking-[0.22em] text-goldLight mt-1">
+              Stylisme &amp; Modélisme Sur Mesure
+            </p>
+          </div>
+          <p id="footer-description" class="text-sm text-ivory/70 max-w-md leading-relaxed">
+            Atelier dédié à la création vestimentaire, au patronage personnalisé et aux finitions soignées. Chaque pièce est pensée avec attention pour sublimer le quotidien comme les instants d’exception.
+          </p>
+        </div>
+
+        <!-- Horaires & localisation -->
+        <div class="space-y-3 text-sm">
+          <h3 class="font-serif text-lg font-semibold text-ivory">Atelier &amp; Horaires</h3>
+          <p id="footer-address" class="text-ivory/70">Localisation : À personnaliser (Ville / Quartier de l’atelier)</p>
+          <p id="footer-hours" class="text-ivory/70">Lundi – Samedi : 09h00 – 19h00</p>
+          <p id="footer-sunday" class="text-ivory/70">Dimanche : Fermé (sauf rendez-vous mariage)</p>
+        </div>
+
+        <!-- Navigation & réseaux -->
+        <div class="space-y-3 text-sm">
+          <h3 class="font-serif text-lg font-semibold text-ivory">Navigation &amp; Réseaux</h3>
+          <ul class="space-y-2 text-ivory/75">
+            <li><a href="#creations" class="hover:text-goldLight transition-colors">Créations &amp; Articles</a></li>
+            <li><a href="#savoir-faire" class="hover:text-goldLight transition-colors">Savoir-Faire Modéliste</a></li>
+            <li><a href="#tarifs" class="hover:text-goldLight transition-colors">Tarifs &amp; Formules</a></li>
+            <li><a href="#rendez-vous" class="hover:text-goldLight transition-colors">Rendez-Vous</a></li>
+          </ul>
+          <div id="footer-social-links" class="pt-2 flex flex-wrap items-center gap-2.5">
+            <!-- Liens réseaux sociaux injectés dynamiquement -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre inférieure + retour en haut -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/60">
+        <p>© <span id="current-year">2026</span> MAISON ÉLÉGANCE — Tous droits réservés. Prototype éditorial modifiable.</p>
+        <a
+          href="#accueil"
+          class="inline-flex items-center gap-2 rounded-full border border-ivory/20 hover:border-goldLight px-4 py-2 text-ivory hover:text-goldLight transition-colors"
+        >
+          <span>Haut de page</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALE DÉTAIL & COMMANDE D'UN ARTICLE -->
+  <div
+    id="garment-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="modal-backdrop"
+  >
+    <div id="garment-modal-card" class="modal-box relative w-full max-w-2xl rounded-[2rem] bg-ivory text-espresso border border-espresso/15 p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button
+        id="close-modal-btn"
+        type="button"
+        aria-label="Fermer la fenêtre de détail"
+        class="absolute top-5 right-5 p-2.5 rounded-full bg-ivoryDark hover:bg-espresso hover:text-ivory text-espresso transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+        <div id="modal-illustration-box" class="sm:col-span-5 rounded-3xl bg-ivoryDark border border-espresso/10 p-4 flex items-center justify-center">
+          <!-- Illustration SVG injectée dynamiquement -->
+        </div>
+
+        <div class="sm:col-span-7 space-y-4">
+          <div class="flex items-center gap-2">
+            <span id="modal-category" class="rounded-full bg-ivoryDark border border-gold/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-terracotta">
+              Catégorie
+            </span>
+            <span id="modal-delivery" class="text-xs text-taupe">Délai</span>
+          </div>
+
+          <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">
+            Titre de la création
+          </h3>
+
+          <p id="modal-price" class="font-serif text-2xl font-bold text-gold">
+            0 FCFA
+          </p>
+
+          <p id="modal-description" class="text-sm text-taupe leading-relaxed">
+            Description détaillée.
+          </p>
+
+          <div class="rounded-2xl bg-ivoryDark/80 p-4 space-y-2 text-xs sm:text-sm">
+            <div>
+              <span class="font-semibold text-espresso">Matières &amp; Tissus :</span>
+              <span id="modal-fabric" class="text-taupe ml-1"></span>
+            </div>
+            <div>
+              <span class="font-semibold text-espresso">Coupe &amp; Finitions :</span>
+              <span id="modal-cut" class="text-taupe ml-1"></span>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button
+              id="modal-order-btn"
+              type="button"
+              class="w-full rounded-full bg-espresso hover:bg-terracotta text-ivory px-6 py-3.5 text-sm font-semibold tracking-wide transition-all duration-200"
+            >
+              Commander / Pré-remplir le formulaire
+            </button>
+            <a
+              id="modal-whatsapp-btn"
+              href="https://wa.me/22900000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-gold hover:bg-goldLight text-espresso px-6 py-3.5 text-sm font-semibold transition-all duration-200 shrink-0"
+            >
+              Commander sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIROIR / PANNEAU MODE ÉDITION & GESTION DES RÉFÉRENTIELS -->
+  <div
+    id="editor-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editor-drawer-title"
+    class="drawer-panel"
+  >
+    <aside class="modal-box relative w-full max-w-4xl bg-ivory text-espresso h-full overflow-y-auto border-l border-espresso/15 shadow-2xl flex flex-col">
+      <!-- En-tête du panneau d'édition -->
+      <div class="sticky top-0 z-20 bg-ivory/95 backdrop-blur-md border-b border-espresso/10 px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Sauvegarde auto locale</span>
+          </div>
+          <h2 id="editor-drawer-title" class="font-serif text-xl sm:text-2xl font-semibold text-espresso">
+            Mode Édition &amp; Référentiels
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="lock-editor-btn"
+            type="button"
+            class="rounded-full border border-terracotta/40 bg-terracotta/10 hover:bg-terracotta hover:text-ivory px-3.5 py-2 text-xs sm:text-sm font-semibold text-terracottaDark transition-colors"
+          >
+            Verrouiller le mode édition
+          </button>
+          <button
+            id="toggle-preview-btn"
+            type="button"
+            class="rounded-full border border-espresso/20 bg-ivoryDark hover:border-espresso px-4 py-2 text-xs sm:text-sm font-medium text-espresso transition-colors"
+          >
+            Aperçu Page
+          </button>
+          <button
+            id="close-editor-btn"
+            type="button"
+            aria-label="Fermer le panneau d'édition"
+            class="p-2.5 rounded-full bg-ivoryDark hover:bg-espresso hover:text-ivory text-espresso transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre d'outils Import / Export / Réinitialisation -->
+      <div class="bg-ivoryDark/80 border-b border-espresso/10 px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <span id="save-status-indicator" class="text-taupe font-medium">
+          Toutes vos modifications sont enregistrées automatiquement dans ce navigateur.
+        </span>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="export-json-btn"
+            type="button"
+            class="rounded-full bg-ivory border border-espresso/15 hover:border-gold px-3.5 py-2 text-xs font-semibold text-espresso transition-colors"
+          >
+            Exporter mes données (.json)
+          </button>
+
+          <label
+            for="import-json-input"
+            class="cursor-pointer rounded-full bg-ivory border border-espresso/15 hover:border-gold px-3.5 py-2 text-xs font-semibold text-espresso transition-colors"
+          >
+            Importer (.json)
+          </label>
+          <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+
+          <button
+            id="reset-defaults-btn"
+            type="button"
+            class="rounded-full border border-terracotta/40 bg-terracotta/10 hover:bg-terracotta hover:text-ivory px-3.5 py-2 text-xs font-semibold text-terracottaDark transition-colors"
+          >
+            Réinitialiser le prototype
+          </button>
+        </div>
+      </div>
+
+      <!-- Onglets des référentiels -->
+      <div class="px-5 sm:px-8 pt-4 border-b border-espresso/10 flex flex-wrap gap-2 bg-ivory">
+        <button
+          type="button"
+          data-editor-tab="identity"
+          class="editor-tab-btn rounded-t-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold bg-espresso text-ivory transition-colors"
+        >
+          1. Identité &amp; Infos Atelier
+        </button>
+        <button
+          type="button"
+          data-editor-tab="categories"
+          class="editor-tab-btn rounded-t-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold bg-ivoryDark text-espresso hover:bg-ivoryDark/80 transition-colors"
+        >
+          2. Catégories
+        </button>
+        <button
+          type="button"
+          data-editor-tab="articles"
+          class="editor-tab-btn rounded-t-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold bg-ivoryDark text-espresso hover:bg-ivoryDark/80 transition-colors"
+        >
+          3. Articles &amp; Créations
+        </button>
+      </div>
+
+      <!-- Corps du panneau d'édition -->
+      <div class="p-5 sm:p-8 space-y-8 flex-1">
+        <!-- ONGLET 1 : IDENTITÉ & RÉFÉRENTIELS DE L'ATELIER -->
+        <section id="editor-panel-identity" class="editor-panel space-y-6">
+          <div class="rounded-2xl bg-ivoryDark/60 border border-espresso/10 p-4 sm:p-5 text-xs sm:text-sm text-taupe">
+            Personnalisez ici le nom de l’atelier, le slogan, le numéro WhatsApp (utilisé pour les commandes directes), l’unité monétaire et les informations pratiques.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="ref-atelier-name" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Nom de l’atelier
+              </label>
+              <input id="ref-atelier-name" type="text" class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="ref-tagline" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Sous-titre / Spécialité
+              </label>
+              <input id="ref-tagline" type="text" class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="ref-whatsapp" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Numéro WhatsApp (indicatif + numéro, sans espaces)
+              </label>
+              <input id="ref-whatsapp" type="text" placeholder="Ex. : 2290197000000" class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="ref-currency" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Devise / Unité de prix
+              </label>
+              <input id="ref-currency" type="text" placeholder="Ex. : FCFA ou €" class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="ref-hero-title" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Grand titre de la page d’accueil
+              </label>
+              <input id="ref-hero-title" type="text" class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="ref-address" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Adresse / Quartier de l’atelier
+              </label>
+              <input id="ref-address" type="text" class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <div>
+            <label for="ref-hero-subtitle" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+              Slogan / Texte d’introduction
+            </label>
+            <textarea id="ref-hero-subtitle" rows="3" class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="ref-hours" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Horaires principaux
+              </label>
+              <input id="ref-hours" type="text" class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="ref-sunday" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Précision week-end / rendez-vous
+              </label>
+              <input id="ref-sunday" type="text" class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-espresso/10">
+            <div>
+              <label for="ref-instagram" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Lien Instagram
+              </label>
+              <input id="ref-instagram" type="url" placeholder="https://instagram.com/..." class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="ref-tiktok" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Lien TikTok
+              </label>
+              <input id="ref-tiktok" type="url" placeholder="https://tiktok.com/@..." class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+
+            <div>
+              <label for="ref-facebook" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                Lien Facebook / Autre
+              </label>
+              <input id="ref-facebook" type="url" placeholder="https://facebook.com/..." class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            </div>
+          </div>
+        </section>
+
+        <!-- ONGLET 2 : RÉFÉRENTIEL DES CATÉGORIES -->
+        <section id="editor-panel-categories" class="editor-panel hidden space-y-6">
+          <div class="rounded-2xl bg-ivoryDark/60 border border-espresso/10 p-4 sm:p-5 text-xs sm:text-sm text-taupe">
+            Ajoutez, renommez ou supprimez les catégories qui apparaissent comme filtres au-dessus de vos créations (par exemple : <em>Robes sur mesure</em>, <em>Ensembles &amp; Tailleurs</em>, <em>Tenues de cérémonie</em>, <em>Modélisme &amp; Patrons</em>).
+          </div>
+
+          <!-- Ajouter une catégorie -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="new-category-input"
+              type="text"
+              placeholder="Nom de la nouvelle catégorie (ex. : Robes sur mesure)"
+              class="flex-1 rounded-xl bg-ivory border border-espresso/15 px-4 py-2.5 text-sm outline-none focus:border-gold"
+            />
+            <button
+              id="add-category-btn"
+              type="button"
+              class="rounded-full bg-espresso hover:bg-terracotta text-ivory px-6 py-2.5 text-sm font-semibold transition-colors shrink-0"
+            >
+              + Ajouter la catégorie
+            </button>
+          </div>
+          <p id="category-feedback" class="hidden text-xs font-medium text-terracottaDark"></p>
+
+          <!-- Liste des catégories existantes -->
+          <div id="categories-manager-list" class="space-y-3">
+            <!-- Injecté dynamiquement -->
+          </div>
+        </section>
+
+        <!-- ONGLET 3 : RÉFÉRENTIEL DES ARTICLES / CRÉATIONS -->
+        <section id="editor-panel-articles" class="editor-panel hidden space-y-7">
+          <!-- Formulaire d'ajout ou de modification d'un article -->
+          <div class="rounded-[1.75rem] bg-ivoryDark/70 border border-espresso/10 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="article-form-heading" class="font-serif text-xl sm:text-2xl font-semibold text-espresso">
+                Ajouter un nouvel article
+              </h3>
+              <button
+                id="cancel-article-edit-btn"
+                type="button"
+                class="hidden rounded-full border border-espresso/20 bg-ivory px-4 py-1.5 text-xs font-semibold text-espresso hover:bg-ivoryDark"
+              >
+                Annuler la modification
+              </button>
+            </div>
+
+            <form id="article-editor-form" class="space-y-4">
+              <input id="article-edit-id" type="hidden" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                <label for="article-description-input" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+                  Description de la création
+                </label>
+                <textarea
+                  id="article-description-input"
+                  rows="3"
+                  placeholder="Décrivez la coupe, le tombé, les occasions adaptées ou les finitions..."
+                  class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+                ></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <div class="sm:col-span-5 space-y-2">
+                  <label for="article-image-url-input" class="block text-xs uppercase tracking-wider font-semibold text-espresso">
+                    Lien photo (URL)
+                  </label>
+                  <input
+                    id="article-image-url-input"
+                    type="url"
+                    placeholder="https://... ou images/robe.jpg"
+                    class="w-full rounded-xl bg-ivory border border-espresso/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+                  />
+                </div>
+
+                <div class="sm:col-span-4 space-y-2">
+                  <label for="article-image-file-input" class="block text-xs uppercase tracking-wider font-semibold text-espresso">
+                    Ou fichier image local
+                  </label>
+                  <input
+                    id="article-image-file-input"
+                    type="file"
+                    accept="image/*"
+                    class="w-full rounded-xl bg-ivory border border-espresso/15 px-3 py-2 text-xs text-taupe file:mr-2 file:rounded-full file:border-0 file:bg-ivoryDark file:px-3 file:py-1 file:text-xs file:font-semibold file:text-espresso"
+                  />
+                </div>
+
+                <div class="sm:col-span-3 flex flex-col items-center justify-center gap-1.5">
+                  <div id="article-image-preview" class="flex items-center justify-center">
+                    <span class="text-xs text-taupe italic">Croquis par défaut</span>
+                  </div>
+                  <button
+                    id="clear-article-image-btn"
+                    type="button"
+                    class="text-[11px] underline text-taupe hover:text-terracottaDark cursor-pointer"
+                  >
+                    Retirer la photo
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+                <button
+                  id="submit-article-btn"
+                  type="submit"
+                  class="rounded-full bg-espresso hover:bg-terracotta text-ivory px-7 py-3 text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  Enregistrer l’article
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Liste des articles existants -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-espresso">
+                Articles enregistrés (<span id="editor-articles-count">0</span>)
+              </h3>
+            </div>
+            <div id="articles-manager-list" class="space-y-3">
+              <!-- Injecté dynamiquement -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODALE DE CONNEXION / COORDONNÉES D'ACCÈS AU MODE ÉDITION -->
+  <div
+    id="auth-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="auth-modal-title"
+    class="modal-backdrop"
+  >
+    <div class="modal-box w-full max-w-md rounded-[2rem] bg-ivory text-espresso border border-espresso/15 p-6 sm:p-8 shadow-2xl space-y-5">
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-taupe leading-relaxed">
+        Saisissez votre adresse e-mail et votre mot de passe pour accéder au <strong>Mode Édition / Référentiels</strong>.
+      </p>
+
+      <div
+        id="auth-error-msg"
+        role="alert"
+        class="hidden rounded-2xl bg-terracotta/10 border border-terracotta/40 px-4 py-3 text-xs sm:text-sm text-terracottaDark font-medium"
+      ></div>
+
+      <form id="auth-login-form" class="space-y-4" novalidate>
+        <div>
+          <label for="auth-email-input" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+            Adresse e-mail *
+          </label>
+          <input
+            id="auth-email-input"
+            type="email"
+            autocomplete="email"
+            placeholder="atelier.elegance@exemple.fr"
+            class="w-full rounded-xl bg-ivoryDark/60 border border-espresso/15 focus:border-gold px-4 py-3 text-sm text-espresso outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="auth-password-input" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-1.5">
+            Mot de passe *
+          </label>
+          <div class="relative flex items-center">
+            <input
+              id="auth-password-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Votre mot de passe"
+              class="w-full rounded-xl bg-ivoryDark/60 border border-espresso/15 focus:border-gold pl-4 pr-20 py-3 text-sm text-espresso outline-none"
+            />
+            <button
+              id="toggle-password-visibility-btn"
+              type="button"
+              class="absolute right-2.5 rounded-lg bg-ivory hover:bg-ivoryDark border border-espresso/10 px-2.5 py-1.5 text-xs font-medium text-espresso transition-colors"
+            >
+              Afficher
+            </button>
+          </div>
+        </div>
+
+        <button
+          id="unlock-editor-btn"
+          type="submit"
+          class="w-full rounded-full bg-espresso hover:bg-terracotta text-ivory py-3.5 px-6 text-sm font-semibold tracking-wide transition-colors shadow-editorial"
+        >
+          Se connecter / Déverrouiller
+        </button>
+      </form>
+
+      <p class="text-[11px] text-taupe/85 leading-relaxed border-t border-espresso/10 pt-3">
+        Page statique HTML/JS sans serveur : cette vérification filtre l’accès à l’interface d’édition mais s’exécute côté client (les identifiants figurent dans le code source côté navigateur).
+      </p>
+    </div>
+  </div>
+
+  <!-- MODALE DE CONFIRMATION PERSONNALISÉE (sans window.confirm) -->
+  <div
+    id="confirm-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-modal-title"
+    class="modal-backdrop"
+  >
+    <div class="modal-box w-full max-w-md rounded-[1.75rem] bg-ivory text-espresso border border-espresso/15 p-6 shadow-2xl space-y-5">
+      <h3 id="confirm-modal-title" class="font-serif text-2xl font-semibold text-espresso">
+        Confirmation
+      </h3>
+      <p id="confirm-modal-message" class="text-sm text-taupe leading-relaxed">
+        Êtes-vous sûr de vouloir effectuer cette action ?
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button
+          id="confirm-cancel-btn"
+          type="button"
+          class="rounded-full border border-espresso/20 px-5 py-2.5 text-sm font-medium text-espresso hover:bg-ivoryDark"
+        >
+          Annuler
+        </button>
+        <button
+          id="confirm-ok-btn"
+          type="button"
+          class="rounded-full bg-terracotta hover:bg-terracottaDark text-ivory px-5 py-2.5 text-sm font-semibold"
+        >
+          Confirmer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT PRINCIPAL : RÉFÉRENTIELS, LOCALSTORAGE, ÉDITION, CATALOGUE, WHATSAPP & FORMULAIRE -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'maison_elegance_referentiels_v1';
+      const ACCESS_CREDENTIALS = {
+        email: 'atelier.elegance@exemple.fr',
+        password: 'Styliste#2026!',
+      };
+
+      // Valeurs par défaut réalistes pour un atelier de stylisme & modélisme
+      const DEFAULT_STATE = {
+        atelier: {
+          name: 'MAISON ÉLÉGANCE',
+          tagline: 'Stylisme & Modélisme',
+          whatsapp: '2290197000000',
+          currency: 'FCFA',
+          heroTitle: 'Haute Couture & Modélisme Sur Mesure',
+          heroSubtitle:
+            'Chaque silhouette naît d’un trait précis, d’une écoute attentive et d’un tombé irréprochable. De l’épure du patronage sur mesure aux étoffes nobles et créations contemporaines, nous façonnons des pièces pensées pour révéler votre allure avec justesse.',
+          address: 'Quartier Résidentiel / Centre-Ville (adresse exacte confirmée lors du rendez-vous)',
+          hours: 'Lun – Sam : 09h00 – 19h00 (Essayages sur rendez-vous)',
+          sunday: 'Dimanche : Fermé (sauf rendez-vous mariage)',
+          instagram: 'https://instagram.com/',
+          tiktok: 'https://tiktok.com/',
+          facebook: 'https://facebook.com/',
+        },
+        categories: [
+          'Robes sur mesure',
+          'Ensembles & Tailleurs',
+          'Tenues de cérémonie',
+          'Modélisme & Patrons',
+        ],
+        articles: [
+          {
+            id: 'robe-solene',
+            title: 'Robe Solène en Soie Fluide',
+            category: 'Robes sur mesure',
+            price: '65 000',
+            badge: 'Sur commande • 7–10j',
+            fabric: 'Crêpe de soie fluide & doublure légère respirante',
+            description:
+              'Une robe pensée pour épouser les courbes avec douceur et fluidité. Son patronage sur mesure ajuste précisément le bustier et la longueur selon votre stature.',
+            imageSrc: '',
+            svgType: 'dress',
+            accentColor: '#C46D4E',
+            secondaryColor: '#B8864B',
+          },
+          {
+            id: 'ensemble-tailleur-atelier',
+            title: 'Ensemble Tailleur Atelier',
+            category: 'Ensembles & Tailleurs',
+            price: '85 000',
+            badge: 'Patronage dédié • 10–14j',
+            fabric: 'Tissu structuré infroissable & doublure satinée',
+            description:
+              'L’élégance d’un ensemble tailleur construit avec précision aux épaules et à la taille, idéal pour les rendez-vous professionnels, vernissages ou réceptions.',
+            imageSrc: '',
+            svgType: 'suit',
+            accentColor: '#1A1715',
+            secondaryColor: '#B8864B',
+          },
+          {
+            id: 'robe-ceremonie-eclat',
+            title: 'Robe Cérémonie Éclat d’Or',
+            category: 'Tenues de cérémonie',
+            price: '120 000',
+            badge: 'Haute finition • 2–3 sem.',
+            fabric: 'Satin duchesse, tulle brodé & finitions main',
+            description:
+              'Création d’exception dédiée aux grandes célébrations, mariages et soirées de gala. Chaque couture intérieure et bordure est travaillée avec soin.',
+            imageSrc: '',
+            svgType: 'ceremony',
+            accentColor: '#B8864B',
+            secondaryColor: '#C46D4E',
+          },
+          {
+            id: 'ensemble-wax-kora',
+            title: 'Ensemble Wax Contemporain Kora',
+            category: 'Ensembles & Tailleurs',
+            price: '45 000',
+            badge: 'Édition limitée • 5–8j',
+            fabric: 'Wax 100 % coton premium aux motifs graphiques chauds',
+            description:
+              'Une relecture moderne et lumineuse : des lignes nettes et une coupe équilibrée pour un look affirmé, frais et intemporel.',
+            imageSrc: '',
+            svgType: 'wax',
+            accentColor: '#C46D4E',
+            secondaryColor: '#D5A972',
+          },
+          {
+            id: 'patron-base-corsage',
+            title: 'Patronage & Toile d’Essai Sur Mesure',
+            category: 'Modélisme & Patrons',
+            price: '35 000',
+            badge: 'Étude morphologique',
+            fabric: 'Papier patron kraft & toile de montage d’essai',
+            description:
+              'Élaboration de votre patron de base personnalisé et montage d’une toile pour valider le tombé, les pinces et l’aisance avant coupe définitive.',
+            imageSrc: '',
+            svgType: 'pattern',
+            accentColor: '#6E655E',
+            secondaryColor: '#B8864B',
+          },
+          {
+            id: 'robe-midi-lin',
+            title: 'Robe Midi Structurée Lin Naturel',
+            category: 'Robes sur mesure',
+            price: '52 000',
+            badge: 'Disponible • 4–7j',
+            fabric: 'Lin naturel lavé & ceinture amovible',
+            description:
+              'Une silhouette fraîche et épurée, idéale pour les journées actives ou les sorties estivales avec un maintien soigné à la taille.',
+            imageSrc: '',
+            svgType: 'dress',
+            accentColor: '#1A1715',
+            secondaryColor: '#C46D4E',
+          },
+        ],
+      };
+
+      function cloneDefaultState() {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      // Chargement sécurisé depuis localStorage
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaultState();
+          const parsed = JSON.parse(raw);
+          const fallback = cloneDefaultState();
+
+          return {
+            atelier: { ...fallback.atelier, ...(parsed.atelier || {}) },
+            categories:
+              Array.isArray(parsed.categories) && parsed.categories.length > 0
+                ? parsed.categories.map((c) => String(c).trim()).filter(Boolean)
+                : fallback.categories,
+            articles:
+              Array.isArray(parsed.articles) && parsed.articles.length > 0
+                ? parsed.articles
+                : fallback.articles,
+          };
+        } catch (_err) {
+          return cloneDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let activeCategoryFilter = 'Tout';
+      let activeGarmentForModal = null;
+      let tempUploadedImageDataUrl = '';
+      let pendingConfirmCallback = null;
+
+      // Sauvegarde automatique dans localStorage
+      function saveState(statusMessage) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const indicator = document.getElementById('save-status-indicator');
+          if (indicator) {
+            const now = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            indicator.textContent = statusMessage || `Enregistré automatiquement à ${now} dans le navigateur.`;
+          }
+        } catch (_err) {
+          const indicator = document.getElementById('save-status-indicator');
+          if (indicator) {
+            indicator.textContent = 'Sauvegarde locale indisponible (espace saturé ou navigation privée).';
+          }
+        }
+      }
+
+      // Modale de confirmation personnalisée (remplace window.confirm)
+      const confirmModal = document.getElementById('confirm-modal');
+      const confirmModalTitle = document.getElementById('confirm-modal-title');
+      const confirmModalMessage = document.getElementById('confirm-modal-message');
+      const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+      const confirmOkBtn = document.getElementById('confirm-ok-btn');
+
+      function openConfirmModal(title, message, onConfirm) {
+        pendingConfirmCallback = onConfirm;
+        if (confirmModalTitle) confirmModalTitle.textContent = title;
+        if (confirmModalMessage) confirmModalMessage.textContent = message;
+        if (confirmModal) {
+          confirmModal.classList.add('is-open', 'active');
+        }
+      }
+
+      function closeConfirmModal() {
+        pendingConfirmCallback = null;
+        if (confirmModal) {
+          confirmModal.classList.remove('is-open', 'active');
+        }
+      }
+
+      function closeConfirmModal() {
+        pendingConfirmCallback = null;
+        if (confirmModal) {
+          confirmModal.classList.add('hidden');
+          confirmModal.classList.remove('flex');
+        }
+      }
+
+      if (confirmCancelBtn) confirmCancelBtn.addEventListener('click', closeConfirmModal);
+      if (confirmOkBtn) {
+        confirmOkBtn.addEventListener('click', () => {
+          const cb = pendingConfirmCallback;
+          closeConfirmModal();
+          if (typeof cb === 'function') cb();
+        });
+      }
+
+      // Formatage propre du prix avec la devise du référentiel
+      function formatPrice(rawPrice) {
+        const clean = String(rawPrice || '').trim();
+        if (!clean) return `Sur devis`;
+        const currency = String(state.atelier.currency || '').trim();
+        if (!currency || clean.toLowerCase().includes(currency.toLowerCase())) {
+          return clean;
+        }
+        return `${clean} ${currency}`;
+      }
+
+      // Nettoyage du numéro WhatsApp pour lien wa.me
+      function getCleanWhatsappNumber() {
+        const digits = String(state.atelier.whatsapp || '').replace(/\D+/g, '');
+        return digits || '2290197000000';
+      }
+
+      // Construction d'une URL WhatsApp pré-remplie
+      function buildWhatsappUrl(customMessage) {
+        const phone = getCleanWhatsappNumber();
+        const defaultMsg = `Bonjour ${state.atelier.name || 'Maison Élégance'}, je souhaite vous contacter au sujet d'une création ou d'un rendez-vous.`;
+        return `https://wa.me/${phone}?text=${encodeURIComponent(customMessage || defaultMsg)}`;
+      }
+
+      // Rendu de l'illustration SVG par défaut ou de l'image de l'article
+      function createGarmentSVG(primaryHex, accentHex) {
+        const p = primaryHex || '#C46D4E';
+        const a = accentHex || '#B8864B';
+        return `
+          <svg viewBox="0 0 220 250" class="w-full h-48 sm:h-52 object-contain transition-transform duration-500 group-hover:scale-105" role="img" aria-hidden="true">
+            <circle cx="110" cy="125" r="82" fill="${p}" fill-opacity="0.08" />
+            <line x1="110" y1="18" x2="110" y2="232" stroke="${a}" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.45" />
+            <path d="M82 54 C96 72, 124 72, 138 54 L158 76 L142 96 L134 86 L138 214 L82 214 L86 86 L78 96 L62 76 Z"
+                  fill="${p}" fill-opacity="0.18" stroke="${p}" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M90 125 C103 132, 117 132, 130 125" fill="none" stroke="${a}" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M110 66 L110 212" fill="none" stroke="${a}" stroke-width="1" stroke-dasharray="4 3" opacity="0.7" />
+          </svg>
+        `;
+      }
+
+      function renderArticleVisual(article, compact) {
+        const imgSrc = String(article.imageSrc || '').trim();
+        if (imgSrc) {
+          const heightClass = compact ? 'h-20 w-20' : 'w-full h-52 sm:h-56';
+          const fallbackUrl = `https://placehold.co/400x480/F1ECE4/1A1715?text=${encodeURIComponent(article.title || 'Atelier')}`;
+          return `
+            <img
+              src="${imgSrc}"
+              alt="${article.title}"
+              onerror="this.onerror=null;this.src='${fallbackUrl}';"
+              class="${heightClass} object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+            />
+          `;
+        }
+        return createGarmentSVG(article.accentColor, article.secondaryColor);
+      }
+
+      // Synchronisation des informations de l'atelier sur toute la page
+      function applyAtelierIdentity() {
+        const a = state.atelier;
+        const brandNameEl = document.getElementById('brand-name');
+        const brandTaglineEl = document.getElementById('brand-tagline');
+        const heroTitleEl = document.getElementById('hero-title');
+        const heroSubtitleEl = document.getElementById('hero-subtitle');
+        const contactAddressEl = document.getElementById('contact-address');
+        const contactHoursEl = document.getElementById('contact-hours');
+        const footerBrandNameEl = document.getElementById('footer-brand-name');
+        const footerBrandTaglineEl = document.getElementById('footer-brand-tagline');
+        const footerAddressEl = document.getElementById('footer-address');
+        const footerHoursEl = document.getElementById('footer-hours');
+        const footerSundayEl = document.getElementById('footer-sunday');
+        const socialContainer = document.getElementById('footer-social-links');
+
+        if (brandNameEl) brandNameEl.textContent = a.name || 'MAISON ÉLÉGANCE';
+        if (brandTaglineEl) brandTaglineEl.textContent = a.tagline || 'Stylisme & Modélisme';
+        if (heroTitleEl) heroTitleEl.textContent = a.heroTitle || 'Haute Couture & Modélisme Sur Mesure';
+        if (heroSubtitleEl) heroSubtitleEl.textContent = a.heroSubtitle || '';
+        if (contactAddressEl) contactAddressEl.textContent = a.address || '';
+        if (contactHoursEl) contactHoursEl.textContent = a.hours || '';
+        if (footerBrandNameEl) footerBrandNameEl.textContent = a.name || 'MAISON ÉLÉGANCE';
+        if (footerBrandTaglineEl) footerBrandTaglineEl.textContent = a.tagline || 'Stylisme & Modélisme';
+        if (footerAddressEl) footerAddressEl.textContent = a.address ? `Atelier : ${a.address}` : '';
+        if (footerHoursEl) footerHoursEl.textContent = a.hours || '';
+        if (footerSundayEl) footerSundayEl.textContent = a.sunday || '';
+
+        if (socialContainer) {
+          const links = [
+            { label: 'Instagram', url: a.instagram },
+            { label: 'TikTok', url: a.tiktok },
+            { label: 'Facebook', url: a.facebook },
+            { label: 'WhatsApp', url: buildWhatsappUrl() },
+          ].filter((item) => item.url && String(item.url).trim() !== '');
+
+          socialContainer.innerHTML = links
+            .map(
+              (item) => `
+            <a
+              href="${item.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-1.5 rounded-full bg-ivory/10 hover:bg-gold hover:text-espresso text-xs font-medium transition-colors"
+            >
+              ${item.label}
+            </a>
+          `
+            )
+            .join('');
+        }
+
+        document.title = `${a.name || 'MAISON ÉLÉGANCE'} — ${a.tagline || 'Stylisme & Modélisme'}`;
+      }
+
+      // Rendu des filtres de catégories
+      function renderCategoryFilters() {
+        const container = document.getElementById('category-filters');
+        if (!container) return;
+
+        const allCats = ['Tout', ...state.categories];
+        if (!allCats.includes(activeCategoryFilter)) {
+          activeCategoryFilter = 'Tout';
+        }
+
+        container.innerHTML = allCats
+          .map((cat) => {
+            const isActive = cat === activeCategoryFilter;
+            const classes = isActive
+              ? 'bg-espresso text-ivory shadow-sm'
+              : 'bg-ivory text-espresso border border-espresso/15 hover:border-gold';
+            return `
+              <button
+                type="button"
+                data-filter="${cat}"
+                class="filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 ${classes}"
+              >
+                ${cat}
+              </button>
+            `;
+          })
+          .join('');
+
+        container.querySelectorAll('.filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategoryFilter = btn.getAttribute('data-filter') || 'Tout';
+            renderCategoryFilters();
+            renderCreations();
+          });
+        });
+      }
+
+      // Rendu des cartes d'articles dans le catalogue
+      const creationsGrid = document.getElementById('creations-grid');
+      const resultsCount = document.getElementById('results-count');
+
+      function renderCreations() {
+        if (!creationsGrid) return;
+
+        const filtered =
+          activeCategoryFilter === 'Tout'
+            ? state.articles
+            : state.articles.filter((item) => item.category === activeCategoryFilter);
+
+        if (resultsCount) {
+          resultsCount.textContent =
+            filtered.length > 1
+              ? `${filtered.length} créations affichées`
+              : `${filtered.length} création affichée`;
+        }
+
+        if (filtered.length === 0) {
+          creationsGrid.innerHTML = `
+            <div class="col-span-full rounded-[1.75rem] bg-ivory border border-espresso/10 p-10 text-center space-y-3">
+              <p class="font-serif text-xl text-espresso">Aucune création dans cette catégorie pour le moment.</p>
+              <p class="text-sm text-taupe">Vous pouvez ajouter un article dans le Mode Édition / Référentiels ou revenir à « Tout ».</p>
+            </div>
+          `;
+          return;
+        }
+
+        creationsGrid.innerHTML = filtered
+          .map((item) => {
+            const formattedPrice = formatPrice(item.price);
+            const waText = `Bonjour ${state.atelier.name || 'Maison Élégance'}, je souhaite commander l'article « ${item.title} » (${formattedPrice}).`;
+            const waHref = buildWhatsappUrl(waText);
+
+            return `
+              <article class="reveal-item is-visible group rounded-[1.85rem] bg-ivory border border-espresso/10 hover:border-gold/50 p-6 flex flex-col justify-between shadow-editorial hover:shadow-cardHover transition-all duration-300">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="rounded-full bg-ivoryDark px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-terracotta">
+                      ${item.category}
+                    </span>
+                    <span class="text-xs text-taupe truncate">${item.badge || ''}</span>
+                  </div>
+
+                  <div class="rounded-2xl bg-[#F6F1E9] border border-espresso/5 p-3 mb-5 flex items-center justify-center overflow-hidden">
+                    ${renderArticleVisual(item, false)}
+                  </div>
+
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso leading-snug mb-1.5">
+                    ${item.title}
+                  </h3>
+
+                  <p class="font-serif text-lg sm:text-xl font-bold text-gold mb-3">
+                    ${formattedPrice}
+                  </p>
+
+                  <p class="text-xs sm:text-sm text-taupe leading-relaxed mb-4">
+                    ${item.description || ''}
+                  </p>
+
+                  ${
+                    item.fabric
+                      ? `<div class="border-t border-espresso/10 pt-3 mb-5 text-xs text-espressoLight">
+                          <span class="font-semibold text-espresso">Matière :</span> ${item.fabric}
+                        </div>`
+                      : '<div class="mb-5"></div>'
+                  }
+                </div>
+
+                <div class="space-y-2.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      data-garment-id="${item.id}"
+                      class="open-garment-btn rounded-full bg-espresso hover:bg-terracotta text-ivory py-3 px-4 text-xs sm:text-sm font-medium transition-all duration-200"
+                    >
+                      Détails / Formulaire
+                    </button>
+                    <a
+                      href="${waHref}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="rounded-full bg-gold/20 hover:bg-gold text-espresso py-3 px-4 text-xs sm:text-sm font-semibold text-center transition-all duration-200"
+                    >
+                      WhatsApp direct
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        creationsGrid.querySelectorAll('.open-garment-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-garment-id');
+            const found = state.articles.find((a) => a.id === id);
+            if (found) openGarmentModal(found);
+          });
+        });
+      }
+
+      // Synchronisation du sélecteur du formulaire de commande avec les articles & formules
+      const serviceChoiceSelect = document.getElementById('service-choice');
+      const desiredDateInput = document.getElementById('desired-date');
+      const clientNameInput = document.getElementById('client-name');
+      const clientPhoneInput = document.getElementById('client-phone');
+      const clientMessageInput = document.getElementById('client-message');
+      const liveSelectionSummary = document.getElementById('live-selection-summary');
+      const liveDateSummary = document.getElementById('live-date-summary');
+      const whatsappDirectLink = document.getElementById('whatsapp-direct-link');
+
+      function populateServiceSelect(preferredValue) {
+        if (!serviceChoiceSelect) return;
+        const previous = preferredValue || serviceChoiceSelect.value;
+
+        const articleOptions = state.articles.map((art) => {
+          const label = `${art.title} — ${formatPrice(art.price)}`;
+          return { value: label, text: label };
+        });
+
+        const formulaOptions = [
+          { value: `Formule Retouche & Ajustement (Dès 8 000 ${state.atelier.currency || 'FCFA'})`, text: `Formule Retouche & Ajustement (Dès 8 000 ${state.atelier.currency || 'FCFA'})` },
+          { value: `Formule Confection Sur-Mesure (Dès 35 000 ${state.atelier.currency || 'FCFA'})`, text: `Formule Confection Sur-Mesure (Dès 35 000 ${state.atelier.currency || 'FCFA'})` },
+          { value: `Formule Tenue Événement / Mariage (Dès 85 000 ${state.atelier.currency || 'FCFA'})`, text: `Formule Tenue Événement / Mariage (Dès 85 000 ${state.atelier.currency || 'FCFA'})` },
+          { value: 'Prise de mesures & conseil personnalisé', text: 'Prise de mesures & conseil personnalisé' },
+        ];
+
+        const combined = [...articleOptions, ...formulaOptions];
+        serviceChoiceSelect.innerHTML = combined
+          .map((opt) => `<option value="${opt.value}">${opt.text}</option>`)
+          .join('');
+
+        if (previous && combined.some((o) => o.value === previous)) {
+          serviceChoiceSelect.value = previous;
+        } else if (combined.length > 0) {
+          serviceChoiceSelect.value = combined[0].value;
+        }
+
+        updateLiveSummary();
+      }
+
+      // Mise à jour en temps réel du récapitulatif & lien WhatsApp
+      function updateLiveSummary() {
+        const selectedService = serviceChoiceSelect ? serviceChoiceSelect.value : '';
+        const chosenDate = desiredDateInput && desiredDateInput.value ? desiredDateInput.value : 'À définir';
+        const clientName = clientNameInput && clientNameInput.value.trim() ? clientNameInput.value.trim() : '';
+
+        if (liveSelectionSummary) {
+          liveSelectionSummary.textContent = selectedService;
+        }
+        if (liveDateSummary) {
+          liveDateSummary.textContent = `Date souhaitée : ${chosenDate}`;
+        }
+        if (whatsappDirectLink) {
+          const parts = [
+            `Bonjour ${state.atelier.name || 'Maison Élégance'},`,
+            clientName ? `je suis ${clientName}.` : '',
+            selectedService ? `Je souhaite commander / réserver : ${selectedService}.` : '',
+            desiredDateInput && desiredDateInput.value ? `Date souhaitée : ${desiredDateInput.value}.` : '',
+          ].filter(Boolean);
+          whatsappDirectLink.href = buildWhatsappUrl(parts.join(' '));
+        }
+      }
+
+      // Modale détail article
+      const modal = document.getElementById('garment-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalTitle = document.getElementById('modal-title');
+      const modalCategory = document.getElementById('modal-category');
+      const modalPrice = document.getElementById('modal-price');
+      const modalDelivery = document.getElementById('modal-delivery');
+      const modalDescription = document.getElementById('modal-description');
+      const modalFabric = document.getElementById('modal-fabric');
+      const modalCut = document.getElementById('modal-cut');
+      const modalIllustrationBox = document.getElementById('modal-illustration-box');
+      const modalOrderBtn = document.getElementById('modal-order-btn');
+      const modalWhatsappBtn = document.getElementById('modal-whatsapp-btn');
+
+      function openGarmentModal(item) {
+        activeGarmentForModal = item;
+        if (!modal) return;
+        const formattedPrice = formatPrice(item.price);
+
+        modalTitle.textContent = item.title;
+        modalCategory.textContent = item.category;
+        modalPrice.textContent = formattedPrice;
+        modalDelivery.textContent = item.badge || '';
+        modalDescription.textContent = item.description || '';
+        modalFabric.textContent = item.fabric || 'Selon choix en atelier';
+        modalCut.textContent = 'Patronage et finitions soignées selon vos mensurations';
+        modalIllustrationBox.innerHTML = renderArticleVisual(item, false);
+
+        if (modalWhatsappBtn) {
+          modalWhatsappBtn.href = buildWhatsappUrl(
+            `Bonjour ${state.atelier.name || 'Maison Élégance'}, je souhaite commander l'article « ${item.title} » (${formattedPrice}).`
+          );
+        }
+
+        modal.classList.add('is-open', 'active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeGarmentModal() {
+        if (!modal) return;
+        modal.classList.remove('is-open', 'active');
+        document.body.style.overflow = '';
+        activeGarmentForModal = null;
+      }
+
+      function prefillBookingAndScroll(optionValue, extraNote) {
+        populateServiceSelect(optionValue);
+        if (extraNote && clientMessageInput && !clientMessageInput.value.includes(extraNote)) {
+          clientMessageInput.value = clientMessageInput.value
+            ? `${clientMessageInput.value}\n${extraNote}`
+            : extraNote;
+        }
+        updateLiveSummary();
+        const target = document.getElementById('rendez-vous');
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      if (modalOrderBtn) {
+        modalOrderBtn.addEventListener('click', () => {
+          if (!activeGarmentForModal) return;
+          const label = `${activeGarmentForModal.title} — ${formatPrice(activeGarmentForModal.price)}`;
+          const note = `Article sélectionné : ${label}.`;
+          closeGarmentModal();
+          prefillBookingAndScroll(label, note);
+        });
+      }
+
+      document.querySelectorAll('.select-formula-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const formulaLabel = btn.getAttribute('data-select-formula');
+          if (formulaLabel) {
+            prefillBookingAndScroll(formulaLabel, `Intérêt pour : ${formulaLabel}.`);
+          }
+        });
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeGarmentModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeGarmentModal();
+        });
+      }
+
+      // =========================================================================
+      // VERROUILLAGE PAR COORDONNÉES & PANNEAU MODE ÉDITION / RÉFÉRENTIELS
+      // =========================================================================
+      const editorDrawer = document.getElementById('editor-drawer');
+      const openEditorBtn = document.getElementById('open-editor-btn');
+      const openEditorMobileBtn = document.getElementById('open-editor-mobile-btn');
+      const closeEditorBtn = document.getElementById('close-editor-btn');
+      const togglePreviewBtn = document.getElementById('toggle-preview-btn');
+      const lockEditorBtn = document.getElementById('lock-editor-btn');
+      const bannerLockEditorBtn = document.getElementById('banner-lock-editor-btn');
+      const editorActiveBanner = document.getElementById('editor-active-banner');
+      const reopenEditorBtn = document.getElementById('reopen-editor-btn');
+      const exitEditorBtn = document.getElementById('exit-editor-btn');
+
+      const authModal = document.getElementById('auth-modal');
+      const closeAuthModalBtn = document.getElementById('close-auth-modal-btn');
+      const authLoginForm = document.getElementById('auth-login-form');
+      const authEmailInput = document.getElementById('auth-email-input');
+      const authPasswordInput = document.getElementById('auth-password-input');
+      const togglePasswordVisibilityBtn = document.getElementById('toggle-password-visibility-btn');
+      const authErrorMsg = document.getElementById('auth-error-msg');
+
+      let isEditModeUnlocked = false;
+
+      function resetPasswordVisibility() {
+        if (authPasswordInput) {
+          authPasswordInput.type = 'password';
+        }
+        if (togglePasswordVisibilityBtn) {
+          togglePasswordVisibilityBtn.textContent = 'Afficher';
+        }
+      }
+
+      if (togglePasswordVisibilityBtn && authPasswordInput) {
+        togglePasswordVisibilityBtn.addEventListener('click', () => {
+          const isHidden = authPasswordInput.type === 'password';
+          authPasswordInput.type = isHidden ? 'text' : 'password';
+          togglePasswordVisibilityBtn.textContent = isHidden ? 'Masquer' : 'Afficher';
+        });
+      }
+
+      function setEditModeBadge(unlocked) {
+        isEditModeUnlocked = unlocked;
+        if (editorActiveBanner) {
+          editorActiveBanner.classList.toggle('hidden', !unlocked);
+          editorActiveBanner.classList.toggle('flex', unlocked);
+        }
+      }
+
+      function showAuthError(message) {
+        if (!authErrorMsg) return;
+        authErrorMsg.textContent = message;
+        authErrorMsg.classList.remove('hidden');
+      }
+
+      function clearAuthError() {
+        if (!authErrorMsg) return;
+        authErrorMsg.textContent = '';
+        authErrorMsg.classList.add('hidden');
+      }
+
+      function openAuthModal() {
+        clearAuthError();
+        resetPasswordVisibility();
+        if (authEmailInput) authEmailInput.value = '';
+        if (authPasswordInput) authPasswordInput.value = '';
+        if (authModal) {
+          authModal.classList.add('is-open', 'active');
+          document.body.style.overflow = 'hidden';
+          setTimeout(() => {
+            if (authEmailInput) authEmailInput.focus();
+          }, 50);
+        }
+      }
+
+      function closeAuthModal() {
+        clearAuthError();
+        resetPasswordVisibility();
+        if (authModal) {
+          authModal.classList.remove('is-open', 'active');
+          if (!editorDrawer || (!editorDrawer.classList.contains('is-open') && !editorDrawer.classList.contains('active'))) {
+            document.body.style.overflow = '';
+          }
+        }
+      }
+
+      function openEditorDrawerDirectly() {
+        setEditModeBadge(true);
+        populateIdentityInputs();
+        renderCategoriesManager();
+        populateArticleCategorySelect();
+        renderArticlesManager();
+        if (editorDrawer) {
+          editorDrawer.classList.add('is-open', 'active');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function requestEditorAccess() {
+        if (isEditModeUnlocked) {
+          openEditorDrawerDirectly();
+        } else {
+          openAuthModal();
+        }
+      }
+
+      function closeEditorDrawer() {
+        if (editorDrawer) {
+          editorDrawer.classList.remove('is-open', 'active');
+          document.body.style.overflow = '';
+        }
+      }
+
+      function lockEditorMode() {
+        setEditModeBadge(false);
+        closeEditorDrawer();
+      }
+
+      if (authLoginForm) {
+        authLoginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const enteredEmail = authEmailInput ? authEmailInput.value.trim() : '';
+          const enteredPassword = authPasswordInput ? authPasswordInput.value : '';
+
+          if (!enteredEmail || !enteredPassword) {
+            showAuthError('Veuillez saisir votre adresse e-mail et votre mot de passe.');
+            return;
+          }
+
+          const emailMatches = enteredEmail.toLowerCase() === ACCESS_CREDENTIALS.email.toLowerCase();
+          const passwordMatches = enteredPassword === ACCESS_CREDENTIALS.password;
+
+          if (emailMatches && passwordMatches) {
+            closeAuthModal();
+            openEditorDrawerDirectly();
+          } else {
+            showAuthError('Adresse e-mail ou mot de passe incorrect. Veuillez réessayer.');
+          }
+        });
+      }
+
+      // Délégation globale fiable pour tout élément ou lien ouvrant le Mode Édition / Référentiels
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-open-edit], a[href="#mode-edition"], #open-editor-btn, #open-editor-mobile-btn, #reopen-editor-btn');
+        if (!trigger) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const mm = document.getElementById('mobile-menu');
+        if (mm && !mm.classList.contains('hidden')) {
+          mm.classList.add('hidden');
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+        }
+        requestEditorAccess();
+      });
+
+      if (closeAuthModalBtn) closeAuthModalBtn.addEventListener('click', closeAuthModal);
+      if (authModal) {
+        authModal.addEventListener('click', (e) => {
+          if (e.target === authModal) closeAuthModal();
+        });
+      }
+
+      if (closeEditorBtn) closeEditorBtn.addEventListener('click', closeEditorDrawer);
+      if (togglePreviewBtn) togglePreviewBtn.addEventListener('click', closeEditorDrawer);
+      if (lockEditorBtn) lockEditorBtn.addEventListener('click', lockEditorMode);
+      if (bannerLockEditorBtn) bannerLockEditorBtn.addEventListener('click', lockEditorMode);
+      if (exitEditorBtn) {
+        exitEditorBtn.addEventListener('click', () => {
+          closeEditorDrawer();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (confirmModal && (confirmModal.classList.contains('is-open') || confirmModal.classList.contains('active'))) {
+            closeConfirmModal();
+          } else if (authModal && (authModal.classList.contains('is-open') || authModal.classList.contains('active'))) {
+            closeAuthModal();
+          } else if (editorDrawer && (editorDrawer.classList.contains('is-open') || editorDrawer.classList.contains('active'))) {
+            closeEditorDrawer();
+          } else if (modal && (modal.classList.contains('is-open') || modal.classList.contains('active'))) {
+            closeGarmentModal();
+          }
+        }
+      });
+
+      // Onglets du tiroir d'édition
+      const tabButtons = document.querySelectorAll('.editor-tab-btn');
+      const tabPanels = document.querySelectorAll('.editor-panel');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-editor-tab');
+          tabButtons.forEach((b) => {
+            const active = b.getAttribute('data-editor-tab') === targetTab;
+            b.classList.toggle('bg-espresso', active);
+            b.classList.toggle('text-ivory', active);
+            b.classList.toggle('bg-ivoryDark', !active);
+            b.classList.toggle('text-espresso', !active);
+          });
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `editor-panel-${targetTab}`);
+          });
+        });
+      });
+
+      // --- Onglet 1 : Identité de l'atelier ---
+      const identityFields = {
+        name: document.getElementById('ref-atelier-name'),
+        tagline: document.getElementById('ref-tagline'),
+        whatsapp: document.getElementById('ref-whatsapp'),
+        currency: document.getElementById('ref-currency'),
+        heroTitle: document.getElementById('ref-hero-title'),
+        address: document.getElementById('ref-address'),
+        heroSubtitle: document.getElementById('ref-hero-subtitle'),
+        hours: document.getElementById('ref-hours'),
+        sunday: document.getElementById('ref-sunday'),
+        instagram: document.getElementById('ref-instagram'),
+        tiktok: document.getElementById('ref-tiktok'),
+        facebook: document.getElementById('ref-facebook'),
+      };
+
+      function populateIdentityInputs() {
+        Object.keys(identityFields).forEach((key) => {
+          const el = identityFields[key];
+          if (el) el.value = state.atelier[key] || '';
+        });
+      }
+
+      Object.keys(identityFields).forEach((key) => {
+        const el = identityFields[key];
+        if (!el) return;
+        el.addEventListener('input', () => {
+          state.atelier[key] = el.value;
+          applyAtelierIdentity();
+          populateServiceSelect();
+          renderCreations();
+          updateLiveSummary();
+          saveState();
+        });
+      });
+
+      // --- Onglet 2 : Référentiel des catégories ---
+      const newCategoryInput = document.getElementById('new-category-input');
+      const addCategoryBtn = document.getElementById('add-category-btn');
+      const categoryFeedback = document.getElementById('category-feedback');
+      const categoriesManagerList = document.getElementById('categories-manager-list');
+
+      function showCategoryFeedback(msg) {
+        if (!categoryFeedback) return;
+        categoryFeedback.textContent = msg;
+        categoryFeedback.classList.remove('hidden');
+        setTimeout(() => categoryFeedback.classList.add('hidden'), 3000);
+      }
+
+      function renderCategoriesManager() {
+        if (!categoriesManagerList) return;
+
+        categoriesManagerList.innerHTML = state.categories
+          .map(
+            (cat, index) => `
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 rounded-2xl bg-ivory border border-espresso/10 p-3.5">
+            <input
+              type="text"
+              data-cat-index="${index}"
+              value="${cat}"
+              aria-label="Renommer la catégorie ${cat}"
+              class="cat-rename-input flex-1 rounded-xl bg-ivoryDark/50 border border-espresso/10 px-3.5 py-2 text-sm text-espresso outline-none focus:border-gold"
+            />
+            <button
+              type="button"
+              data-delete-cat-index="${index}"
+              class="delete-cat-btn rounded-full border border-terracotta/30 hover:bg-terracotta hover:text-ivory px-4 py-2 text-xs font-semibold text-terracottaDark transition-colors shrink-0"
+            >
+              Supprimer
+            </button>
+          </div>
+        `
+          )
+          .join('');
+
+        categoriesManagerList.querySelectorAll('.cat-rename-input').forEach((input) => {
+          input.addEventListener('change', () => {
+            const idx = Number(input.getAttribute('data-cat-index'));
+            const oldName = state.categories[idx];
+            const nextName = input.value.trim();
+            if (!nextName) {
+              input.value = oldName;
+              showCategoryFeedback('Le nom d’une catégorie ne peut pas être vide.');
+              return;
+            }
+            if (nextName === oldName) return;
+
+            state.categories[idx] = nextName;
+            state.articles.forEach((art) => {
+              if (art.category === oldName) art.category = nextName;
+            });
+            if (activeCategoryFilter === oldName) {
+              activeCategoryFilter = nextName;
+            }
+
+            renderCategoryFilters();
+            populateArticleCategorySelect();
+            renderCreations();
+            saveState(`Catégorie renommée en « ${nextName} ».`);
+          });
+        });
+
+        categoriesManagerList.querySelectorAll('.delete-cat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-delete-cat-index'));
+            if (state.categories.length <= 1) {
+              showCategoryFeedback('Gardez au moins une catégorie active dans le référentiel.');
+              return;
+            }
+            const catToDelete = state.categories[idx];
+            const fallbackCat = state.categories.find((_, i) => i !== idx) || 'Général';
+
+            openConfirmModal(
+              'Supprimer cette catégorie ?',
+              `La catégorie « ${catToDelete} » sera retirée. Les articles associés seront rattachés à « ${fallbackCat} ».`,
+              () => {
+                state.categories.splice(idx, 1);
+                state.articles.forEach((art) => {
+                  if (art.category === catToDelete) art.category = fallbackCat;
+                });
+                if (activeCategoryFilter === catToDelete) {
+                  activeCategoryFilter = 'Tout';
+                }
+                renderCategoriesManager();
+                renderCategoryFilters();
+                populateArticleCategorySelect();
+                renderCreations();
+                saveState(`Catégorie « ${catToDelete} » supprimée.`);
+              }
+            );
+          });
+        });
+      }
+
+      if (addCategoryBtn && newCategoryInput) {
+        addCategoryBtn.addEventListener('click', () => {
+          const name = newCategoryInput.value.trim();
+          if (!name) {
+            showCategoryFeedback('Saisissez un nom de catégorie avant d’ajouter.');
+            return;
+          }
+          if (state.categories.some((c) => c.toLowerCase() === name.toLowerCase())) {
+            showCategoryFeedback('Cette catégorie existe déjà.');
+            return;
+          }
+          state.categories.push(name);
+          newCategoryInput.value = '';
+          renderCategoriesManager();
+          renderCategoryFilters();
+          populateArticleCategorySelect();
+          saveState(`Catégorie « ${name} » ajoutée.`);
+        });
+      }
+
+      // --- Onglet 3 : Référentiel des articles ---
+      const articleForm = document.getElementById('article-editor-form');
+      const articleFormHeading = document.getElementById('article-form-heading');
+      const cancelArticleEditBtn = document.getElementById('cancel-article-edit-btn');
+      const articleEditIdInput = document.getElementById('article-edit-id');
+      const articleTitleInput = document.getElementById('article-title-input');
+      const articleCategorySelect = document.getElementById('article-category-select');
+      const articlePriceInput = document.getElementById('article-price-input');
+      const articleBadgeInput = document.getElementById('article-badge-input');
+      const articleFabricInput = document.getElementById('article-fabric-input');
+      const articleDescriptionInput = document.getElementById('article-description-input');
+      const articleImageUrlInput = document.getElementById('article-image-url-input');
+      const articleImageFileInput = document.getElementById('article-image-file-input');
+      const clearArticleImageBtn = document.getElementById('clear-article-image-btn');
+      const articleImagePreview = document.getElementById('article-image-preview');
+      const submitArticleBtn = document.getElementById('submit-article-btn');
+      const editorArticlesCount = document.getElementById('editor-articles-count');
+      const articlesManagerList = document.getElementById('articles-manager-list');
+
+      function populateArticleCategorySelect(selectedCat) {
+        if (!articleCategorySelect) return;
+        const current = selectedCat || articleCategorySelect.value || state.categories[0] || '';
+        articleCategorySelect.innerHTML = state.categories
+          .map((cat) => `<option value="${cat}">${cat}</option>`)
+          .join('');
+        if (current && state.categories.includes(current)) {
+          articleCategorySelect.value = current;
+        }
+      }
+
+      function updateArticleImagePreview() {
+        if (!articleImagePreview) return;
+        const urlVal = articleImageUrlInput ? articleImageUrlInput.value.trim() : '';
+        const src = tempUploadedImageDataUrl || urlVal;
+        if (src) {
+          articleImagePreview.innerHTML = `
+            <img src="${src}" alt="Aperçu article" class="h-24 w-24 object-cover rounded-xl border border-espresso/10" />
+          `;
+        } else {
+          articleImagePreview.innerHTML = `<span class="text-xs text-taupe italic">Croquis par défaut</span>`;
+        }
+      }
+
+      if (articleImageFileInput) {
+        articleImageFileInput.addEventListener('change', () => {
+          const file = articleImageFileInput.files && articleImageFileInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            tempUploadedImageDataUrl = String(ev.target && ev.target.result ? ev.target.result : '');
+            if (articleImageUrlInput) articleImageUrlInput.value = '';
+            updateArticleImagePreview();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (articleImageUrlInput) {
+        articleImageUrlInput.addEventListener('input', () => {
+          if (articleImageUrlInput.value.trim()) {
+            tempUploadedImageDataUrl = '';
+          }
+          updateArticleImagePreview();
+        });
+      }
+
+      if (clearArticleImageBtn) {
+        clearArticleImageBtn.addEventListener('click', () => {
+          tempUploadedImageDataUrl = '';
+          if (articleImageUrlInput) articleImageUrlInput.value = '';
+          if (articleImageFileInput) articleImageFileInput.value = '';
+          updateArticleImagePreview();
+        });
+      }
+
+      function resetArticleForm() {
+        if (articleEditIdInput) articleEditIdInput.value = '';
+        if (articleFormHeading) articleFormHeading.textContent = 'Ajouter un nouvel article';
+        if (submitArticleBtn) submitArticleBtn.textContent = 'Enregistrer l’article';
+        if (cancelArticleEditBtn) cancelArticleEditBtn.classList.add('hidden');
+        if (articleForm) articleForm.reset();
+        tempUploadedImageDataUrl = '';
+        populateArticleCategorySelect(state.categories[0] || '');
+        updateArticleImagePreview();
+      }
+
+      if (cancelArticleEditBtn) {
+        cancelArticleEditBtn.addEventListener('click', resetArticleForm);
+      }
+
+      function startEditingArticle(articleId) {
+        const art = state.articles.find((a) => a.id === articleId);
+        if (!art) return;
+
+        if (articleEditIdInput) articleEditIdInput.value = art.id;
+        if (articleFormHeading) articleFormHeading.textContent = `Modifier : ${art.title}`;
+        if (submitArticleBtn) submitArticleBtn.textContent = 'Mettre à jour l’article';
+        if (cancelArticleEditBtn) cancelArticleEditBtn.classList.remove('hidden');
+
+        if (articleTitleInput) articleTitleInput.value = art.title || '';
+        populateArticleCategorySelect(art.category);
+        if (articlePriceInput) articlePriceInput.value = art.price || '';
+        if (articleBadgeInput) articleBadgeInput.value = art.badge || '';
+        if (articleFabricInput) articleFabricInput.value = art.fabric || '';
+        if (articleDescriptionInput) articleDescriptionInput.value = art.description || '';
+
+        if (String(art.imageSrc || '').startsWith('data:')) {
+          tempUploadedImageDataUrl = art.imageSrc;
+          if (articleImageUrlInput) articleImageUrlInput.value = '';
+        } else {
+          tempUploadedImageDataUrl = '';
+          if (articleImageUrlInput) articleImageUrlInput.value = art.imageSrc || '';
+        }
+        updateArticleImagePreview();
+      }
+
+      if (articleForm) {
+        articleForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = articleTitleInput ? articleTitleInput.value.trim() : '';
+          const category = articleCategorySelect ? articleCategorySelect.value : state.categories[0] || 'Sur-Mesure';
+          const price = articlePriceInput ? articlePriceInput.value.trim() : '';
+          const badge = articleBadgeInput ? articleBadgeInput.value.trim() : '';
+          const fabric = articleFabricInput ? articleFabricInput.value.trim() : '';
+          const description = articleDescriptionInput ? articleDescriptionInput.value.trim() : '';
+          const urlVal = articleImageUrlInput ? articleImageUrlInput.value.trim() : '';
+          const finalImageSrc = tempUploadedImageDataUrl || urlVal;
+
+          if (!title || !price) return;
+
+          const existingId = articleEditIdInput ? articleEditIdInput.value : '';
+          if (existingId) {
+            const idx = state.articles.findIndex((a) => a.id === existingId);
+            if (idx !== -1) {
+              state.articles[idx] = {
+                ...state.articles[idx],
+                title,
+                category,
+                price,
+                badge,
+                fabric,
+                description,
+                imageSrc: finalImageSrc,
+              };
+            }
+            saveState(`Article « ${title} » mis à jour.`);
+          } else {
+            const newId = `art-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+            state.articles.unshift({
+              id: newId,
+              title,
+              category,
+              price,
+              badge: badge || 'Sur commande',
+              fabric,
+              description,
+              imageSrc: finalImageSrc,
+              accentColor: '#C46D4E',
+              secondaryColor: '#B8864B',
+            });
+            saveState(`Nouvel article « ${title} » ajouté.`);
+          }
+
+          resetArticleForm();
+          renderCreations();
+          populateServiceSelect();
+          renderArticlesManager();
+        });
+      }
+
+      function renderArticlesManager() {
+        if (!articlesManagerList) return;
+        if (editorArticlesCount) editorArticlesCount.textContent = String(state.articles.length);
+
+        articlesManagerList.innerHTML = state.articles
+          .map(
+            (art) => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-ivory border border-espresso/10 p-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="w-16 h-16 rounded-xl bg-ivoryDark border border-espresso/10 flex items-center justify-center overflow-hidden shrink-0">
+                ${
+                  art.imageSrc
+                    ? `<img src="${art.imageSrc}" alt="${art.title}" class="w-full h-full object-cover" />`
+                    : `<span class="font-serif italic text-xs text-taupe">Croquis</span>`
+                }
+              </div>
+              <div class="min-w-0">
+                <p class="font-serif text-base sm:text-lg font-semibold text-espresso truncate">${art.title}</p>
+                <p class="text-xs text-taupe">${art.category} • <span class="font-semibold text-gold">${formatPrice(art.price)}</span></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                data-edit-art="${art.id}"
+                class="edit-art-btn rounded-full border border-espresso/20 hover:border-espresso px-3.5 py-1.5 text-xs font-semibold text-espresso transition-colors"
+              >
+                Modifier
+              </button>
+              <button
+                type="button"
+                data-dup-art="${art.id}"
+                class="dup-art-btn rounded-full bg-ivoryDark hover:bg-gold/25 px-3.5 py-1.5 text-xs font-semibold text-espresso transition-colors"
+              >
+                Dupliquer
+              </button>
+              <button
+                type="button"
+                data-del-art="${art.id}"
+                class="del-art-btn rounded-full border border-terracotta/30 hover:bg-terracotta hover:text-ivory px-3.5 py-1.5 text-xs font-semibold text-terracottaDark transition-colors"
+              >
+                Supprimer
+              </button>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+
+        articlesManagerList.querySelectorAll('.edit-art-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-edit-art');
+            if (id) startEditingArticle(id);
+          });
+        });
+
+        articlesManagerList.querySelectorAll('.dup-art-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-dup-art');
+            const orig = state.articles.find((a) => a.id === id);
+            if (!orig) return;
+            const copy = {
+              ...orig,
+              id: `art-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              title: `${orig.title} (Copie)`,
+            };
+            state.articles.unshift(copy);
+            renderCreations();
+            populateServiceSelect();
+            renderArticlesManager();
+            saveState(`Article « ${orig.title} » dupliqué.`);
+          });
+        });
+
+        articlesManagerList.querySelectorAll('.del-art-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-art');
+            const orig = state.articles.find((a) => a.id === id);
+            if (!orig) return;
+            openConfirmModal(
+              'Supprimer cet article ?',
+              `Voulez-vous vraiment retirer « ${orig.title} » du catalogue ?`,
+              () => {
+                state.articles = state.articles.filter((a) => a.id !== id);
+                renderCreations();
+                populateServiceSelect();
+                renderArticlesManager();
+                saveState(`Article « ${orig.title} » supprimé.`);
+              }
+            );
+          });
+        });
+      }
+
+      // --- Export / Import JSON & Réinitialisation ---
+      const exportJsonBtn = document.getElementById('export-json-btn');
+      const importJsonInput = document.getElementById('import-json-input');
+      const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
+
+      if (exportJsonBtn) {
+        exportJsonBtn.addEventListener('click', () => {
+          try {
+            const payload = JSON.stringify(
+              {
+                exportedAt: new Date().toISOString(),
+                referentiels: state,
+              },
+              null,
+              2
+            );
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const safeSlug = String(state.atelier.name || 'atelier')
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/^-|-$/g, '');
+            link.href = url;
+            link.download = `referentiels-${safeSlug || 'atelier'}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            saveState('Sauvegarde JSON exportée sur votre appareil.');
+          } catch (_err) {
+            saveState('Impossible d’exporter le fichier JSON dans cet environnement.');
+          }
+        });
+      }
+
+      if (importJsonInput) {
+        importJsonInput.addEventListener('change', () => {
+          const file = importJsonInput.files && importJsonInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const rawText = String(ev.target && ev.target.result ? ev.target.result : '');
+              const parsed = JSON.parse(rawText);
+              const incoming = parsed.referentiels || parsed;
+              const fallback = cloneDefaultState();
+
+              state = {
+                atelier: { ...fallback.atelier, ...(incoming.atelier || {}) },
+                categories:
+                  Array.isArray(incoming.categories) && incoming.categories.length > 0
+                    ? incoming.categories.map((c) => String(c).trim()).filter(Boolean)
+                    : fallback.categories,
+                articles:
+                  Array.isArray(incoming.articles) && incoming.articles.length > 0
+                    ? incoming.articles
+                    : fallback.articles,
+              };
+
+              applyAtelierIdentity();
+              renderCategoryFilters();
+              renderCreations();
+              populateServiceSelect();
+              populateIdentityInputs();
+              renderCategoriesManager();
+              populateArticleCategorySelect();
+              renderArticlesManager();
+              resetArticleForm();
+              saveState('Données JSON importées et enregistrées.');
+            } catch (_err) {
+              saveState('Fichier JSON invalide : vérifiez le format avant l’import.');
+            }
+            importJsonInput.value = '';
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      if (resetDefaultsBtn) {
+        resetDefaultsBtn.addEventListener('click', () => {
+          openConfirmModal(
+            'Réinitialiser le prototype ?',
+            'Toutes vos modifications locales seront remplacées par les exemples par défaut de l’atelier. Pensez à exporter un JSON avant si vous souhaitez garder une copie.',
+            () => {
+              state = cloneDefaultState();
+              activeCategoryFilter = 'Tout';
+              applyAtelierIdentity();
+              renderCategoryFilters();
+              renderCreations();
+              populateServiceSelect();
+              populateIdentityInputs();
+              renderCategoriesManager();
+              populateArticleCategorySelect();
+              renderArticlesManager();
+              resetArticleForm();
+              saveState('Prototype réinitialisé aux valeurs par défaut.');
+            }
+          );
+        });
+      }
+
+      // =========================================================================
+      // MENU MOBILE, FORMULAIRE DE RENDEZ-VOUS, COPIE & ANIMATIONS
+      // =========================================================================
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const hamburgerIcon = document.getElementById('hamburger-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+          if (hamburgerIcon) hamburgerIcon.classList.toggle('hidden');
+          if (closeIcon) closeIcon.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
+            if (closeIcon) closeIcon.classList.add('hidden');
+          });
+        });
+      }
+
+      const bookingForm = document.getElementById('booking-form');
+      const bookingConfirmation = document.getElementById('booking-confirmation');
+      const confirmationDetails = document.getElementById('confirmation-details');
+
+      function setFieldError(inputEl, message) {
+        if (!inputEl) return;
+        const errorEl = document.querySelector(`[data-error-for="${inputEl.id}"]`);
+        if (!errorEl) return;
+        if (message) {
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+          inputEl.classList.add('border-terracottaDark');
+        } else {
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+          inputEl.classList.remove('border-terracottaDark');
+        }
+      }
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const nameVal = clientNameInput ? clientNameInput.value.trim() : '';
+          const phoneVal = clientPhoneInput ? clientPhoneInput.value.trim() : '';
+          const dateVal = desiredDateInput ? desiredDateInput.value : '';
+          const serviceVal = serviceChoiceSelect ? serviceChoiceSelect.value : '';
+          const msgVal = clientMessageInput ? clientMessageInput.value.trim() : '';
+
+          let isValid = true;
+          if (!nameVal || nameVal.length < 2) {
+            setFieldError(clientNameInput, 'Veuillez renseigner votre nom complet.');
+            isValid = false;
+          } else {
+            setFieldError(clientNameInput, '');
+          }
+
+          if (!phoneVal || phoneVal.length < 6) {
+            setFieldError(clientPhoneInput, 'Veuillez saisir un numéro de téléphone ou WhatsApp valide.');
+            isValid = false;
+          } else {
+            setFieldError(clientPhoneInput, '');
+          }
+
+          if (!dateVal) {
+            setFieldError(desiredDateInput, 'Veuillez choisir une date souhaitée.');
+            isValid = false;
+          } else {
+            setFieldError(desiredDateInput, '');
+          }
+
+          if (!isValid) return;
+
+          if (bookingConfirmation && confirmationDetails) {
+            confirmationDetails.textContent =
+              `Merci ${nameVal}, votre demande pour ${state.atelier.name || 'l’atelier'} concernant « ${serviceVal} » le ${dateVal} a bien été enregistrée (${phoneVal}).${msgVal ? ' Détails : ' + msgVal : ''}`;
+            bookingConfirmation.classList.remove('hidden');
+            bookingConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          updateLiveSummary();
+        });
+      }
+
+      [serviceChoiceSelect, desiredDateInput, clientNameInput].forEach((el) => {
+        if (el) {
+          el.addEventListener('input', updateLiveSummary);
+          el.addEventListener('change', updateLiveSummary);
+        }
+      });
+
+      const copySummaryBtn = document.getElementById('copy-summary-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+
+      if (copySummaryBtn) {
+        copySummaryBtn.addEventListener('click', () => {
+          const summaryText = [
+            `${state.atelier.name || 'MAISON ÉLÉGANCE'} — Demande Atelier`,
+            `Nom : ${clientNameInput && clientNameInput.value.trim() ? clientNameInput.value.trim() : 'Non précisé'}`,
+            `Contact : ${clientPhoneInput && clientPhoneInput.value.trim() ? clientPhoneInput.value.trim() : 'Non précisé'}`,
+            `Prestation / Article : ${serviceChoiceSelect ? serviceChoiceSelect.value : ''}`,
+            `Date souhaitée : ${desiredDateInput && desiredDateInput.value ? desiredDateInput.value : 'À définir'}`,
+            clientMessageInput && clientMessageInput.value.trim()
+              ? `Message / Mensurations : ${clientMessageInput.value.trim()}`
+              : '',
+          ]
+            .filter(Boolean)
+            .join('\n');
+
+          let copied = false;
+          try {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = summaryText;
+            tempTextArea.setAttribute('readonly', '');
+            tempTextArea.style.position = 'absolute';
+            tempTextArea.style.left = '-9999px';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+          } catch (_err) {
+            copied = false;
+          }
+
+          if (copyFeedback) {
+            copyFeedback.textContent = copied
+              ? 'Récapitulatif copié dans le presse-papiers.'
+              : 'Copie manuelle requise dans cet environnement.';
+            copyFeedback.classList.remove('hidden');
+            setTimeout(() => copyFeedback.classList.add('hidden'), 3500);
+          }
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      document.querySelectorAll('.reveal-item').forEach((el) => observer.observe(el));
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Initialisation complète
+      applyAtelierIdentity();
+      renderCategoryFilters();
+      renderCreations();
+      populateServiceSelect();
+      updateLiveSummary();
+    })();
+  </script>
+</body>
+</html>
